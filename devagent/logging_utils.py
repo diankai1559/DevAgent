@@ -38,6 +38,12 @@ class EventLogger:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self._lock = threading.Lock()
         self._seq = 0
+        if self.path.exists():
+            try:
+                with self.path.open("r", encoding="utf-8") as existing:
+                    self._seq = sum(1 for line in existing if line.strip())
+            except OSError:
+                self._seq = 0
         self._handle = self.path.open("a", encoding="utf-8", newline="\n")
 
     def log(self, event: str, **data: Any) -> tuple[int, str]:

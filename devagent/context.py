@@ -1,23 +1,29 @@
 from __future__ import annotations
 
+import ast
 import hashlib
 import json
 import re
 from pathlib import Path
 from typing import Any, Callable, Protocol
 
-from langchain_core.messages import ToolMessage
-
 from .logging_utils import EventLogger, to_json, utc_now
+from .metrics import MetricsRecorder, ModelCallCapture, build_model_call_capture
 from .models import (
     ExecutionPlan,
     RequirementAnchor,
     StageSpec,
     StageTestVerdict,
+    StateMachineSnapshot,
     ToolEffect,
     ToolRecord,
 )
-from .prompts import compose_system_prompt, render_reminder
+from .prompts import (
+    STAGE_FOCUS_HEADER,
+    compose_system_prompt,
+    render_completed_index,
+    render_stage_focus,
+)
 from .state_machine import (
     StageMachine,
     VerdictProtocolError,
@@ -45,14 +51,23 @@ class TesterProtocol(Protocol):
     def evaluate(self, stage: StageSpec, attempt_no: int) -> StageTestVerdict: ...
 
 
-class FoldError(ValueError):
-    def __init__(self, message: str, candidates: list[dict[str, Any]] | None = None) -> None:
-        super().__init__(message)
-        self.candidates = candidates or []
-
-
 class PlanRevisionError(RuntimeError):
     pass
+
+
+class RunStopRequested(RuntimeError):
+    """Graceful stop raised at a model-call boundary; orchestrator saves state/logs."""
+
+    def __init__(
+        self,
+        reason: str,
+        details: dict[str, Any] | None = None,
+        message: str | None = None,
+    ) -> None:
+        self.reason = reason
+        self.details = details or {}
+        self.message = message or f"运行停止：{reason}"
+        super().__init__(self.message)
 
 
 def _inline(text: str) -> str:
@@ -62,6 +77,19 @@ def _inline(text: str) -> str:
 def _clip(text: str, limit: int) -> str:
     clean = _inline(text)
     return clean if len(clean) <= limit else clean[: max(0, limit - 1)].rstrip() + "…"
+
+
+def _deliverable_path(item: str) -> str:
+    clean = _inline(item)
+    clean = re.split(r"[（(]", clean, maxsplit=1)[0].strip()
+    if not clean:
+        return ""
+    # Prose deliverables (e.g. "可重复运行的测试入口：`python -m ...` 退出码 0") are not files.
+    if any(token in clean for token in (" ", "\t", "：", ":", "`", "，", "。", "；", "→")):
+        return ""
+    if "/" in clean or "\\" in clean or "." in clean:
+        return clean.replace("\\", "/")
+    return ""
 
 
 def _args_for_log(args: dict[str, Any], *, limit: int = 1200) -> dict[str, Any]:
@@ -91,6 +119,12 @@ class RunContext:
         planner: PlannerProtocol | None = None,
         tester: TesterProtocol | None = None,
         model_name: str | None = None,
+        metrics: MetricsRecorder | None = None,
+        max_cost_cny: float = 5.0,
+        max_compressions: int = 50,
+        max_read_only_streak: int = 20,
+        stop_after_stage: str | None = None,
+        cost_offset_cny: float = 0.0,
     ) -> None:
         self.run_id = run_id
         self.run_dir = Path(run_dir)
@@ -108,17 +142,34 @@ class RunContext:
         self.planner = planner
         self.tester = tester
         self.model_name = model_name or ""
+        self.metrics = metrics
+        self.max_cost_cny = float(max_cost_cny)
+        self.max_compressions = int(max_compressions)
+        self.max_read_only_streak = int(max_read_only_streak)
+        self.stop_after_stage = stop_after_stage
+        self.cost_offset_cny = float(cost_offset_cny)
+        self.max_parallel_tool_calls = 3
         self.tool_records: dict[str, ToolRecord] = {}
         self.tool_order: list[str] = []
-        self.folded_ids: list[str] = []
-        self.fold_log: list[dict[str, Any]] = []
         self.plan_revision_log: list[dict[str, Any]] = []
+        self.completed_stage_index: list[str] = []
+        self.compression_count = 0
+        self.stage_epoch = 0
         self.model_call_count = 0
-        self.folded_views_count = 0
+        self.tool_batch_sizes: list[int] = []
+        self.parallel_batches_limited = 0
+        self.deferred_parallel_tool_calls: list[str] = []
+        self.last_request_system: str | None = None
+        self.last_request_messages: list[Any] = []
 
     def _say(self, text: str) -> None:
         if self.echo is not None:
             self.echo(text)
+
+    def remember_model_request(self, *, system_text: str, messages: list[Any]) -> None:
+        """Keep the exact request prefix the provider just saw, so compaction can reuse its cache."""
+        self.last_request_system = system_text
+        self.last_request_messages = list(messages)
 
     @property
     def current_stage(self) -> StageSpec | None:
@@ -156,52 +207,168 @@ class RunContext:
         if error:
             self.logger.log("run_marked_failed", error=error)
 
-    def compose_prompts(self) -> tuple[str, str, str]:
-        stage = self.machine.current_stage
-        index = self.machine.current_index
-        record = self.machine.current_record
-        attempts = record.attempts if record is not None else 0
+    def current_cost_cny(self) -> float:
+        cost = self.cost_offset_cny
+        if self.metrics is not None and hasattr(self.metrics, "total_cost_cny"):
+            cost += float(self.metrics.total_cost_cny())
+        return round(cost, 6)
+
+    def check_stop_loss(self) -> None:
+        """Check budget/loop guardrails at a model-call boundary, before next call."""
+        if self.machine.is_completed:
+            return
+        stage_id = self.machine.current_stage.id if self.machine.current_stage else None
+        cost = self.current_cost_cny()
+        if cost > self.max_cost_cny:
+            details = {
+                "cost_cny": cost,
+                "max_cost_cny": self.max_cost_cny,
+                "stage_id": stage_id,
+            }
+            self.logger.log("stop_loss_triggered", reason="cost_limit", **details)
+            raise RunStopRequested(
+                "cost_limit",
+                details,
+                f"累计成本 ¥{cost:.4f} 超过上限 ¥{self.max_cost_cny:.4f}",
+            )
+        if self.compression_count > self.max_compressions:
+            details = {
+                "compression_count": self.compression_count,
+                "max_compressions": self.max_compressions,
+                "stage_id": stage_id,
+            }
+            self.logger.log("stop_loss_triggered", reason="compression_limit", **details)
+            raise RunStopRequested(
+                "compression_limit",
+                details,
+                f"压缩次数 {self.compression_count} 超过上限 {self.max_compressions}",
+            )
+        streak = self.read_only_streak()
+        if streak >= self.max_read_only_streak:
+            details = {
+                "read_only_streak": streak,
+                "max_read_only_streak": self.max_read_only_streak,
+                "stage_id": stage_id,
+            }
+            self.logger.log("stop_loss_triggered", reason="read_only_loop", **details)
+            raise RunStopRequested(
+                "read_only_loop",
+                details,
+                f"连续只读调用 {streak} 次且没有写入，疑似循环",
+            )
+        if self.stop_after_stage:
+            passed = [
+                record.stage_id
+                for record in self.machine.records
+                if getattr(record.status, "value", record.status) == "passed"
+            ]
+            if self.stop_after_stage in passed:
+                details = {
+                    "stop_after_stage": self.stop_after_stage,
+                    "current_stage_id": stage_id,
+                    "passed_stages": passed,
+                }
+                self.logger.log("pause_after_stage_triggered", **details)
+                raise RunStopRequested(
+                    "paused_after_stage",
+                    details,
+                    f"阶段 {self.stop_after_stage} 已通过，按要求暂停",
+                )
+
+    def restore_from_state(self, state: dict[str, Any]) -> None:
+        snapshot = StateMachineSnapshot.model_validate(state["machine"])
+        self.machine.restore_snapshot(snapshot)
+        self.plan_revision_log = list(state.get("plan_revisions") or [])
+        self.completed_stage_index = list(state.get("completed_stage_index") or [])
+        self.stage_epoch = int(state.get("stage_epoch", 0))
+        self.compression_count = int(state.get("compression_count", 0))
+
+    def compose_prompts(self) -> tuple[str, str]:
         system_text, stable_prefix = compose_system_prompt(
             self.anchor,
             self.anchor_hash,
             self.plan,
-            stage,
-            index=index,
-            attempts=attempts,
         )
-        reminder = render_reminder(
-            self.anchor,
-            stage,
-            index=index,
-            total=len(self.plan.stages),
-            completed=self.machine.is_completed,
-            plan_revision=self.plan.revision,
-        )
-        return system_text, stable_prefix, reminder
+        return system_text, stable_prefix
 
-    def project_messages(self, messages: list[Any]) -> tuple[list[Any], list[str]]:
-        projected: list[Any] = []
-        folded_in_view: list[str] = []
-        for message in messages:
-            if isinstance(message, ToolMessage):
-                record = self.tool_records.get(message.tool_call_id)
-                if record is not None and record.folded and record.folded_content:
-                    message = message.model_copy(update={"content": record.folded_content})
-                    folded_in_view.append(record.tool_call_id)
-            projected.append(message)
-        return projected, folded_in_view
+    def estimate_text_tokens(self, text: str) -> int:
+        if self.metrics is not None and hasattr(self.metrics, "estimate_text_tokens"):
+            return int(self.metrics.estimate_text_tokens(text))
+        clean = str(text or "")
+        ascii_chars = len(re.findall(r"[\x00-\x7f]", clean))
+        non_ascii = len(clean) - ascii_chars
+        return max(1, (ascii_chars + 3) // 4 + (non_ascii + 1) // 2) if clean else 0
+
+    def estimate_message_tokens(self, message: Any) -> int:
+        if self.metrics is not None and hasattr(self.metrics, "estimate_message_tokens"):
+            return int(self.metrics.estimate_message_tokens(message))
+        return self.estimate_text_tokens(str(getattr(message, "content", message)))
+
+    def read_only_streak(self) -> int:
+        stage = self.machine.current_stage
+        if stage is None:
+            return 0
+        count = 0
+        for item in reversed(self.tool_order):
+            record = self.tool_records.get(item)
+            if record is None or record.stage_id != stage.id:
+                break
+            if record.tool_name in {"list_files", "list_file_structure", "read_file"}:
+                count += 1
+            else:
+                break
+        return count
+
+    def stage_deliverable_status(self) -> tuple[list[str], list[str]]:
+        stage = self.machine.current_stage
+        if stage is None:
+            return [], []
+        present: list[str] = []
+        missing: list[str] = []
+        seen: set[str] = set()
+        for raw in stage.deliverables:
+            relative = _deliverable_path(raw)
+            if not relative or relative in seen:
+                continue
+            seen.add(relative)
+            try:
+                target = self.workspace.resolve(relative)
+                exists = target.exists() and target.is_file()
+            except Exception:  # noqa: BLE001
+                exists = False
+            (present if exists else missing).append(relative)
+        return present, missing
+
+    def context_prefix_texts(self) -> dict[str, str]:
+        stage = self.machine.current_stage
+        index = self.machine.current_index
+        if stage is None or index is None:
+            stage_text = (
+                f"{STAGE_FOCUS_HEADER}\n"
+                "所有阶段均已通过独立验收，状态机处于 completed。不要调用工具；直接输出简洁最终摘要。"
+            )
+        else:
+            stage_text = render_stage_focus(
+                stage,
+                index=index,
+                total=len(self.plan.stages),
+                plan_revision=self.plan.revision,
+            )
+        return {
+            "index": render_completed_index(self.completed_stage_index),
+            "stage": stage_text,
+        }
 
     def log_model_injection(
         self,
         *,
         system_text: str,
         stable_prefix: str,
-        reminder: str,
-        folded_in_view: list[str],
         completed: bool,
-    ) -> None:
+        messages: list[Any] | None = None,
+        tools: Any = None,
+    ) -> ModelCallCapture:
         self.model_call_count += 1
-        self.folded_views_count += len(folded_in_view)
         stage = self.machine.current_stage
         self.logger.log(
             "model_call_injected",
@@ -213,11 +380,111 @@ class RunContext:
             stable_prefix_sha256=hashlib.sha256(stable_prefix.encode("utf-8")).hexdigest(),
             system_chars=len(system_text),
             stable_prefix_chars=len(stable_prefix),
-            reminder=reminder,
-            reminder_chars=len(reminder),
-            folded_tool_call_ids_in_view=folded_in_view,
             completed=completed,
         )
+        return build_model_call_capture(
+            call_index=self.model_call_count,
+            stage_id=stage.id if stage else None,
+            plan_revision=self.plan.revision,
+            system_text=system_text,
+            stable_prefix=stable_prefix,
+            reminder="",
+            messages=messages,
+            tools=tools,
+        )
+
+    def record_call_metrics(
+        self,
+        capture: ModelCallCapture,
+        response: Any = None,
+        *,
+        error: str | None = None,
+    ) -> Any:
+        if self.metrics is None:
+            return None
+        return self.metrics.record_main_call(capture, response, error=error)
+
+    def enforce_parallel_tool_limit(self, response: Any) -> Any:
+        """Limit tool calls in one model response to 3 (handles AIMessage and ModelResponse)."""
+        result_list = getattr(response, "result", None)
+        if isinstance(result_list, list):
+            message_entries: list[tuple[int, Any, list[dict[str, Any]]]] = []
+            total_calls = 0
+            for index, message in enumerate(result_list):
+                calls = getattr(message, "tool_calls", None) or []
+                if calls:
+                    message_entries.append((index, message, list(calls)))
+                    total_calls += len(calls)
+            if total_calls <= 0:
+                return response
+            self.tool_batch_sizes.append(total_calls)
+            limit = max(1, int(self.max_parallel_tool_calls))
+            served = total_calls
+            limited = total_calls > limit
+            if limited:
+                served = limit
+                self.parallel_batches_limited += 1
+                self.deferred_parallel_tool_calls = []
+                remaining = limit
+                new_result: list[Any] = list(result_list)
+                dropped: list[dict[str, Any]] = []
+                for index, message, calls in message_entries:
+                    keep = calls[:remaining]
+                    drop = calls[remaining:]
+                    remaining = max(0, remaining - len(keep))
+                    dropped.extend(drop)
+                    if len(keep) != len(calls):
+                        new_result[index] = message.model_copy(update={"tool_calls": keep})
+                for call in dropped:
+                    args_text = json.dumps(call.get("args", {}), ensure_ascii=False, default=str)
+                    self.deferred_parallel_tool_calls.append(
+                        f"{call.get('name', '?')}({_clip(args_text, 120)})"
+                    )
+                try:
+                    response = response.__class__(
+                        result=new_result,
+                        structured_response=getattr(response, "structured_response", None),
+                    )
+                except Exception:  # noqa: BLE001
+                    response.result = new_result
+            self.logger.log(
+                "parallel_tool_calls",
+                stage_id=self.machine.current_stage.id if self.machine.current_stage else None,
+                tool_call_count=total_calls,
+                served_count=served,
+                limited=limited,
+                limit=limit,
+            )
+            return response
+        tool_calls = getattr(response, "tool_calls", None) or []
+        count = len(tool_calls)
+        if count <= 0:
+            return response
+        self.tool_batch_sizes.append(count)
+        limit = max(1, int(self.max_parallel_tool_calls))
+        served = count
+        limited = False
+        if count > limit:
+            served = limit
+            limited = True
+            self.parallel_batches_limited += 1
+            self.deferred_parallel_tool_calls = []
+            for call in tool_calls[limit:]:
+                args_text = json.dumps(call.get("args", {}), ensure_ascii=False, default=str)
+                self.deferred_parallel_tool_calls.append(
+                    f"{call.get('name', '?')}({_clip(args_text, 120)})"
+                )
+            if hasattr(response, "model_copy"):
+                response = response.model_copy(update={"tool_calls": list(tool_calls[:limit])})
+        self.logger.log(
+            "parallel_tool_calls",
+            stage_id=self.machine.current_stage.id if self.machine.current_stage else None,
+            tool_call_count=count,
+            served_count=served,
+            limited=limited,
+            limit=limit,
+        )
+        return response
 
     def record_tool_result(
         self,
@@ -228,23 +495,21 @@ class RunContext:
         effect: ToolEffect,
         raw_content: str,
         factual_summary: str,
-        foldable: bool = True,
+        stage_id: str | None = None,
     ) -> ToolRecord:
         summary = _inline(factual_summary)
         if effect == "write" and not summary:
             raise ValueError("写操作/有副作用的工具结果必须提供程序生成的事实摘要")
-        if effect == "control":
-            foldable = False
         args_logged = _args_for_log(args)
-        stage = self.machine.current_stage
+        current_stage = self.machine.current_stage
+        attributed_stage_id = stage_id if stage_id is not None else (current_stage.id if current_stage else None)
         _, raw_ref = self.logger.log(
             "tool_executed",
             tool_call_id=tool_call_id,
             tool_name=tool_name,
-            stage_id=stage.id if stage else None,
+            stage_id=attributed_stage_id,
             plan_revision=self.plan.revision,
             effect=effect,
-            foldable=foldable,
             args=args_logged,
             raw_content=raw_content,
             factual_summary=summary,
@@ -257,96 +522,98 @@ class RunContext:
             raw_content=raw_content,
             factual_summary=summary,
             raw_ref=raw_ref,
-            foldable=foldable,
-            stage_id=stage.id if stage else None,
+            stage_id=attributed_stage_id,
         )
         self.tool_records[tool_call_id] = record
         if tool_call_id not in self.tool_order:
             self.tool_order.append(tool_call_id)
+
         self._say(f"  · {tool_name}: {_clip(summary, 170)}")
         return record
 
-    def fold_candidates(self, *, limit: int = 8) -> list[dict[str, Any]]:
-        candidates: list[dict[str, Any]] = []
-        for tool_call_id in self.tool_order[::-1]:
-            record = self.tool_records[tool_call_id]
-            if record.foldable and not record.folded:
-                candidates.append(
-                    {
-                        "tool_call_id": record.tool_call_id,
-                        "tool_name": record.tool_name,
-                        "effect": record.effect,
-                        "summary": _clip(record.factual_summary, 120),
-                    }
-                )
-            if len(candidates) >= limit:
-                break
-        return candidates
+    def _artifact_description(self, relative_path: str) -> str | None:
+        try:
+            target = self.workspace.resolve(relative_path)
+        except Exception:  # noqa: BLE001
+            return None
+        if not target.exists() or not target.is_file():
+            return None
+        if target.suffix.lower() != ".py":
+            return f"{relative_path}（{target.stat().st_size} bytes）"
+        try:
+            tree = ast.parse(target.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            return relative_path
+        symbols: list[str] = []
+        for node in tree.body:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                symbols.append(node.name)
+        suffix = f"（{' / '.join(symbols[:12])}）" if symbols else ""
+        return f"{relative_path}{suffix}"
 
-    def fold_tool_result(self, target_tool_call_id: str, reason: str) -> dict[str, Any]:
-        clean_reason = _inline(reason)
-        if not clean_reason:
-            raise FoldError("折叠原因不能为空")
-        record = self.tool_records.get(target_tool_call_id)
-        if record is None:
-            raise FoldError(
-                f"找不到 tool_call_id={target_tool_call_id!r} 的工具结果；只能折叠当前运行中已记录的结果",
-                self.fold_candidates(),
-            )
-        if not record.foldable:
-            raise FoldError(f"{record.tool_name} 属于控制面工具，结果不可折叠", self.fold_candidates())
-        if record.effect == "write" and not record.factual_summary.strip():
-            raise FoldError("写操作/有副作用的工具结果缺少程序生成的事实摘要，拒绝折叠", self.fold_candidates())
-        if record.folded:
-            return {
-                "folded": True,
-                "already_folded": True,
-                "tool_call_id": record.tool_call_id,
-                "tool_name": record.tool_name,
-                "effect": record.effect,
-                "folded_content": record.folded_content,
-                "raw_ref": record.raw_ref,
-            }
-        effect_label = {"read": "只读结果", "write": "写操作", "control": "控制结果"}[record.effect]
-        summary_label = "事实摘要" if record.effect == "write" else "要点"
-        summary = _clip(record.factual_summary, 500) or "（无摘要）"
-        reason_clipped = _clip(clean_reason, 300)
-        folded_content = (
-            f"[已折叠｜{effect_label}｜{record.tool_name}｜id={record.tool_call_id}"
-            f"｜{summary_label}：{summary}｜原因：{reason_clipped}｜原始结果见日志 {record.raw_ref}]"
+    def _completed_stage_entry(
+        self,
+        stage: StageSpec,
+        verdict: StageTestVerdict,
+        attempt: int,
+    ) -> str:
+        artifacts: list[str] = []
+        relative_paths = list(stage.deliverables)
+        if not relative_paths:
+            relative_paths = [
+                item.model_dump(mode="json").get("path", "")
+                for item in self.workspace.manifest()
+            ]
+        for relative in relative_paths:
+            if not relative or relative in artifacts:
+                continue
+            description = self._artifact_description(relative)
+            if description and description not in artifacts:
+                artifacts.append(description)
+            if len(artifacts) >= 8:
+                break
+        criteria = "、".join(criterion.id for criterion in stage.acceptance_criteria)
+        conclusion = _clip(verdict.summary, 160)
+        return (
+            f"- {stage.id}: 通过。产物：{'; '.join(artifacts) or '（无）'}。"
+            f"验收：{criteria} 全过（第 {attempt} 次尝试）。结论：{conclusion or '（通过）'}"
         )
-        folded_content = _inline(folded_content)
-        record.folded = True
-        record.folded_content = folded_content
-        record.fold_reason = reason_clipped
-        self.folded_ids.append(record.tool_call_id)
-        fold_entry = {
-            "tool_call_id": record.tool_call_id,
-            "tool_name": record.tool_name,
-            "effect": record.effect,
-            "factual_summary": record.factual_summary,
-            "reason": reason_clipped,
-            "folded_content": folded_content,
-            "raw_ref": record.raw_ref,
-            "stage_id": record.stage_id,
-            "at": utc_now(),
-        }
-        self.fold_log.append(fold_entry)
+
+    def _reset_stage_context(
+        self,
+        *,
+        completed_stage: StageSpec | None = None,
+        verdict: StageTestVerdict | None = None,
+        attempt: int = 0,
+        next_stage: StageSpec | None = None,
+        reason: str = "stage_completed",
+    ) -> str:
+        entry = ""
+        if completed_stage is not None and verdict is not None:
+            entry = self._completed_stage_entry(completed_stage, verdict, attempt)
+            self.completed_stage_index.append(entry)
+        self.stage_epoch += 1
         self.logger.log(
-            "tool_result_folded",
-            **{key: value for key, value in fold_entry.items() if key != "at"},
+            "stage_context_reset",
+            reason=reason,
+            completed_stage_id=completed_stage.id if completed_stage else None,
+            next_stage_id=next_stage.id if next_stage else None,
+            stage_epoch=self.stage_epoch,
+            completed_index_count=len(self.completed_stage_index),
+            completed_entry=entry,
         )
-        self._say(f"  · 折叠 {record.tool_name} [{record.effect}] → {_clip(record.factual_summary, 120)}")
-        return {
-            "folded": True,
-            "already_folded": False,
-            "tool_call_id": record.tool_call_id,
-            "tool_name": record.tool_name,
-            "effect": record.effect,
-            "retained_summary": record.factual_summary,
-            "folded_content": folded_content,
-            "raw_ref": record.raw_ref,
-        }
+        return entry
+
+    def _rebuild_completed_index(self) -> None:
+        entries: list[str] = []
+        for idx, record in enumerate(self.machine.records):
+            if idx >= len(self.plan.stages):
+                break
+            status = getattr(record.status, "value", record.status)
+            if status != "passed" or record.last_verdict is None:
+                continue
+            entries.append(self._completed_stage_entry(self.plan.stages[idx], record.last_verdict, record.attempts))
+        self.completed_stage_index = entries
 
     def _recent_failures(self, target_index: int) -> list[dict[str, Any]]:
         failures: list[dict[str, Any]] = []
@@ -418,6 +685,8 @@ class RunContext:
             )
             raise PlanRevisionError(f"修订后的计划未通过程序校验：{exc}") from exc
         self.plan = new_plan
+        self._rebuild_completed_index()
+        self._reset_stage_context(reason="plan_revision")
         entry = {
             "from_revision": old_revision,
             "to_revision": new_revision,
@@ -561,6 +830,13 @@ class RunContext:
                 plan_revision=self.plan.revision,
                 transition_count=self.machine.transition_count,
             )
+            self._reset_stage_context(
+                completed_stage=stage,
+                verdict=normalized,
+                attempt=outcome.attempt,
+                next_stage=next_stage,
+                reason="stage_completed",
+            )
             self._say(
                 f"  ✓ {stage.id} 验收通过（{len(normalized.criterion_results)}/{len(normalized.criterion_results)} 条标准，"
                 f"第 {outcome.attempt} 次尝试）；程序状态机已放行"
@@ -644,11 +920,15 @@ class RunContext:
             "plan_sha256": plan_hash(self.plan),
             "machine": snap.model_dump(mode="json"),
             "plan_revisions": self.plan_revision_log,
-            "folds": self.fold_log,
-            "folded_count": len(self.folded_ids),
+            "completed_stage_index": self.completed_stage_index,
+            "compression_count": self.compression_count,
+            "stage_epoch": self.stage_epoch,
+            "current_stage_id": self.machine.current_stage.id if self.machine.current_stage else None,
+            "parallel_tool_batch_sizes": list(self.tool_batch_sizes),
+            "parallel_batches_limited": self.parallel_batches_limited,
+            "max_parallel_tool_calls": self.max_parallel_tool_calls,
             "tool_calls": len(self.tool_records),
             "model_call_count": self.model_call_count,
-            "folded_views_count": self.folded_views_count,
             "artifacts": [item.model_dump(mode="json") for item in self.workspace.manifest()],
         }
 

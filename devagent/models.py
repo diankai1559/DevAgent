@@ -48,9 +48,19 @@ class ExecutionPlan(StrictModel):
 
 
 class RequirementDraft(StrictModel):
+    model_config = ConfigDict(extra="ignore")
+
     anchor: RequirementAnchor = Field(description="不可变需求锚点")
     plan: ExecutionPlan = Field(description="可修订的执行计划")
     assumptions: list[str] = Field(default_factory=list, description="生成草案时采用的合理默认假设")
+    open_questions: list[str] = Field(default_factory=list, description="仍需向用户确认的问题，最多 3 个")
+
+
+class AnchorDraft(StrictModel):
+    model_config = ConfigDict(extra="ignore")
+
+    anchor: RequirementAnchor = Field(description="不可变需求锚点")
+    assumptions: list[str] = Field(default_factory=list, description="生成锚点时采用的合理默认假设")
     open_questions: list[str] = Field(default_factory=list, description="仍需向用户确认的问题，最多 3 个")
 
 
@@ -98,6 +108,10 @@ class TestPayload(StrictModel):
     acceptance_criteria: list[AcceptanceCriterion]
     artifacts: list[TestArtifact]
     environment: TestEnvironment
+    baseline_facts: dict[str, Any] | None = Field(
+        default=None,
+        description="程序注入的固定场景事实（运行契约 + 验收基线），不含开发者对话或自述",
+    )
 
 
 ToolEffect = Literal["read", "write", "control"]
@@ -111,10 +125,6 @@ class ToolRecord(StrictModel):
     raw_content: str
     factual_summary: str
     raw_ref: str
-    foldable: bool = True
-    folded: bool = False
-    folded_content: str | None = None
-    fold_reason: str | None = None
     stage_id: str | None = None
 
 

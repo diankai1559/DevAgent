@@ -294,3 +294,23 @@ class StageMachine:
             rollback_count=self.rollback_count,
             max_attempts=self.max_attempts,
         )
+
+    def restore_snapshot(self, snapshot: StateMachineSnapshot) -> None:
+        stage_ids = [stage.id for stage in self._plan.stages]
+        snapshot_ids = [record.stage_id for record in snapshot.stages]
+        if snapshot_ids != stage_ids:
+            raise StateTransitionError(
+                f"状态快照阶段列表 {snapshot_ids} 与当前计划阶段 {stage_ids} 不一致"
+            )
+        self.records = [record.model_copy(deep=True) for record in snapshot.stages]
+        self.run_status = snapshot.run_status
+        self.plan_revision = snapshot.plan_revision
+        self.transition_count = snapshot.transition_count
+        self.rollback_count = snapshot.rollback_count
+        self.max_attempts = snapshot.max_attempts
+        if snapshot.current_stage_id is None:
+            self.current_index = None
+        else:
+            if snapshot.current_stage_id not in stage_ids:
+                raise StateTransitionError(f"状态快照当前阶段不存在：{snapshot.current_stage_id}")
+            self.current_index = stage_ids.index(snapshot.current_stage_id)

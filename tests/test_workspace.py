@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import time
+
 import pytest
 
 from devagent.workspace import Workspace, WorkspaceError
@@ -53,3 +55,92 @@ def test_manifest_ignores_caches_and_records_hashes(tmp_path):
     assert [item.path for item in manifest] == ["a.txt"]
     assert manifest[0].bytes == 3
     assert len(manifest[0].sha256) == 64
+
+
+def test_file_structure_uses_ast_cache_and_write_invalidates(tmp_path):
+    workspace = Workspace(tmp_path / "ws")
+    workspace.write_text(
+        "pkg/mod.py",
+        "import os\n"
+        "from pathlib import Path\n"
+        "class Greeter:\n"
+        "    def greet(self):\n"
+        "        return 'hi'\n"
+        "def helper(value):\n"
+        "    return value\n",
+    )
+    first = workspace.file_structure("pkg/mod.py")
+    assert first["cached"] is False
+    assert first["total_lines"] == 7
+    assert first["imports"] == ["os", "pathlib"]
+    assert first["classes"][0]["name"] == "Greeter"
+    assert first["classes"][0]["start_line"] == 3 and first["classes"][0]["end_line"] == 5
+    assert first["classes"][0]["methods"] == ["greet"]
+    assert first["functions"] == [{"name": "helper", "start_line": 6, "end_line": 7}]
+    assert (workspace.root / ".devagent" / "file_index.json").exists()
+
+    second = workspace.file_structure("pkg/mod.py")
+    assert second["cached"] is True
+    assert second["sha256"] == first["sha256"]
+
+    workspace.write_text("pkg/mod.py", "def replacement():\n    return 2\n")
+    third = workspace.file_structure("pkg/mod.py")
+    assert third["cached"] is False
+    assert third["functions"] == [{"name": "replacement", "start_line": 1, "end_line": 2}]
+    assert third["classes"] == []
+    assert [item.path for item in workspace.manifest()] == ["pkg/mod.py"]
+
+    workspace.write_text("broken.py", "def oops(:\n    pass\n")
+    broken = workspace.file_structure("broken.py")
+    assert "parse_error" in broken
+    assert broken["functions"] == []
+
+
+def test_run_command_conservatively_invalidates_file_structure_cache(tmp_path):
+    workspace = Workspace(tmp_path / "ws")
+    workspace.write_text("pkg/mod.py", "def before():\n    return 1\n")
+    first = workspace.file_structure("pkg/mod.py")
+    assert first["cached"] is False
+    assert workspace.file_structure("pkg/mod.py")["cached"] is True
+
+    command = (
+        "python -c \"from pathlib import Path; "
+        "Path('pkg/mod.py').write_text('def after():\\n    return 2\\n', encoding='utf-8')\""
+    )
+    result = workspace.run_command(command)
+    assert result.exit_code == 0
+
+    after = workspace.file_structure("pkg/mod.py")
+    assert after["cached"] is False
+    assert after["functions"] == [{"name": "after", "start_line": 1, "end_line": 2}]
+    assert after["classes"] == []
+
+
+def test_run_command_timeout_kills_child_process_holding_pipes(tmp_path):
+    workspace = Workspace(tmp_path / "ws")
+    command = (
+        'python -c "import subprocess,sys,pathlib,time; '
+        "p=subprocess.Popen([sys.executable,'-c','import time; time.sleep(60)']); "
+        "pathlib.Path('child.pid').write_text(str(p.pid)); time.sleep(60)\""
+    )
+    started = time.perf_counter()
+    result = workspace.run_command(command, timeout_seconds=1)
+    elapsed = time.perf_counter() - started
+    assert result.timed_out is True
+    assert elapsed < 8
+    assert (workspace.root / "child.pid").exists()
+
+
+def test_run_command_returns_when_background_child_outlives_shell(tmp_path):
+    workspace = Workspace(tmp_path / "ws")
+    started = time.perf_counter()
+    result = workspace.run_command(
+        'start /b python -c "import time; time.sleep(5)"',
+        timeout_seconds=2,
+    )
+    elapsed = time.perf_counter() - started
+    # Old pipe-based communicate() could hang indefinitely when a detached
+    # background child kept the inherited stdout/stderr pipe opens.
+    assert elapsed < 8
+    assert result.timed_out is False
+    assert result.exit_code == 0

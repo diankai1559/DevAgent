@@ -43,6 +43,7 @@ def build_test_payload(
     *,
     default_timeout_seconds: int = 30,
     max_timeout_seconds: int = 60,
+    baseline_facts: dict[str, Any] | None = None,
 ) -> TestPayload:
     environment = TestEnvironment(
         workspace_label="sandbox",
@@ -60,16 +61,26 @@ def build_test_payload(
         acceptance_criteria=stage.acceptance_criteria,
         artifacts=workspace.manifest(),
         environment=environment,
+        baseline_facts=baseline_facts,
     )
 
 
 def build_tester_user_message(payload: TestPayload) -> str:
     payload_json = json.dumps(payload.model_dump(mode="json"), ensure_ascii=False, indent=2)
+    facts_hint = (
+        "baseline_facts 已给出运行契约（启动/重置/测试命令、端口、数据库路径）与验收基线数量，"
+        "直接按契约执行，不要重新探索启动方式或重复测算基线。"
+        if payload.baseline_facts
+        else ""
+    )
     return (
         f"<test_input>\n{payload_json}\n</test_input>\n\n"
         f"请独立验收阶段 {payload.stage_id}「{payload.stage_title}」的全部验收标准。"
         "你没有参与开发，也看不到开发对话；只能依据上述输入与工具观察到的真实结果。"
-        "请先检查产物清单/读取文件，再实际执行验证命令，最后通过结构化输出返回 StageTestVerdict。"
+        f"{facts_hint}"
+        "执行策略：同一条标准的多项检查合并成一条命令一次跑完；互不依赖的检查在一轮里并行发起多个工具调用；"
+        "只有标准要求核对文件内容、页面元素或不可黑盒验证的约束时才读文件，读取时按行范围定位而不是整文件通读。"
+        "最后通过结构化输出返回 StageTestVerdict。"
     )
 
 
@@ -179,9 +190,11 @@ class Tester:
         default_timeout_seconds: int = 30,
         max_timeout_seconds: int = 60,
         max_output_chars: int = 8000,
-        recursion_limit: int = 45,
+        recursion_limit: int = 120,
         inner_attempts: int = 2,
         echo: Callable[[str], None] | None = None,
+        metrics: Any | None = None,
+        scenario_facts: dict[str, Any] | None = None,
     ) -> None:
         self.llm = llm
         self.workspace = workspace
@@ -193,6 +206,8 @@ class Tester:
         self.recursion_limit = recursion_limit
         self.inner_attempts = max(1, inner_attempts)
         self.echo = echo
+        self.metrics = metrics
+        self.scenario_facts = scenario_facts
 
     def _say(self, text: str) -> None:
         if self.echo is not None:
@@ -207,6 +222,7 @@ class Tester:
             self.workspace,
             default_timeout_seconds=self.default_timeout_seconds,
             max_timeout_seconds=self.max_timeout_seconds,
+            baseline_facts=self.scenario_facts,
         )
         prefix = f"{stage.id}_attempt{attempt_no}"
         self._write_json(f"{prefix}_input.json", payload.model_dump(mode="json"))
@@ -237,9 +253,14 @@ class Tester:
                 "tool_trace": trace,
             }
             try:
+                invoke_config: dict[str, Any] = {"recursion_limit": self.recursion_limit}
+                if self.metrics is not None:
+                    invoke_config["callbacks"] = [
+                        self.metrics.callback(actor="tester", stage_id=stage.id)
+                    ]
                 result = agent.invoke(
                     {"messages": [HumanMessage(content=user_text)]},
-                    config={"recursion_limit": self.recursion_limit},
+                    config=invoke_config,
                 )
                 verdict = result.get("structured_response")
                 if verdict is None:

@@ -19,9 +19,20 @@ def test_test_payload_contains_only_criteria_artifacts_and_environment(tmp_path,
     workspace.write_text("__pycache__/ignored.pyc", "binary-ish")
     stage = make_plan().stages[0]
 
-    payload = build_test_payload(stage, workspace)
+    payload = build_test_payload(
+        stage,
+        workspace,
+        baseline_facts={"runtime_contract": {"start": "python run.py"}, "facts": ["3 个食堂"]},
+    )
     data = payload.model_dump(mode="json")
-    assert set(data.keys()) == {"stage_id", "stage_title", "acceptance_criteria", "artifacts", "environment"}
+    assert set(data.keys()) == {
+        "stage_id",
+        "stage_title",
+        "acceptance_criteria",
+        "artifacts",
+        "environment",
+        "baseline_facts",
+    }
     assert data["stage_id"] == "S1"
     assert data["acceptance_criteria"] == [item.model_dump(mode="json") for item in stage.acceptance_criteria]
     assert {item["path"] for item in data["artifacts"]} == {"README.md", "tool.py"}
@@ -31,11 +42,14 @@ def test_test_payload_contains_only_criteria_artifacts_and_environment(tmp_path,
         assert forbidden not in serialized
     assert data["environment"]["workspace_label"] == "sandbox"
     assert data["environment"]["python_version"]
+    assert data["baseline_facts"]["facts"] == ["3 个食堂"]
+    assert data["baseline_facts"]["runtime_contract"]["start"] == "python run.py"
 
     user_message = build_tester_user_message(payload)
     assert "<test_input>" in user_message and "</test_input>" in user_message
     assert "S1-AC1" in user_message and "S1-AC2" in user_message
     assert "README.md" in user_message and "tool.py" in user_message
+    assert "不要重新探索启动方式" in user_message
     assert "sk-should-not-leak" not in user_message
 
 

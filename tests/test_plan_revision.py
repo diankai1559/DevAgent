@@ -3,7 +3,8 @@ from __future__ import annotations
 import pytest
 
 from devagent.context import PlanRevisionError
-from tests.helpers import make_context, make_plan, make_revised_plan, make_verdict
+from devagent.models import RequirementDraft
+from tests.helpers import make_context, make_draft, make_plan, make_revised_plan, make_verdict
 
 
 class StaticPlanner:
@@ -109,3 +110,13 @@ def test_plan_revision_rejects_invalid_new_plan(tmp_path):
         assert ctx.machine.rollback_count == 0
     finally:
         ctx.logger.close()
+
+
+def test_requirement_draft_ignores_stray_top_level_revision_fields():
+    draft = make_draft()
+    payload = draft.model_dump(mode='json')
+    payload['revision'] = 2
+    payload['revision_reason'] = 'misplaced'
+    parsed = RequirementDraft.model_validate(payload)
+    assert parsed.plan.revision == 0
+    assert parsed.anchor.title == draft.anchor.title

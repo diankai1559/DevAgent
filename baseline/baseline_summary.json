@@ -1,0 +1,3872 @@
+{
+  "baseline": {
+    "mechanism_baseline_commit": "13db893b48fc03e25016b94d023e498805027cbc",
+    "git_worktree_dirty": true,
+    "git_status_porcelain": "M devagent/context.py\n M devagent/middleware.py\n M devagent/orchestrator.py\n M devagent/planner.py\n M devagent/subagent.py\n?? baseline/\n?? devagent/metrics.py\n?? tests/test_metrics.py",
+    "prompt_sha256": "dc7e44df98716544ed0164615167b81944f982a229644d1acbca6dba541277a3",
+    "devagent_tree_sha256": "77b342939895721d0f9233674e92bb18c2b5dac50ad856a19b05bbe7ef5eed4d",
+    "model_requested": "deepseek-flash",
+    "temperature": 0.0,
+    "pricing": {
+      "source_url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+      "as_of": "2026-12-21",
+      "note": "DeepSeek 官方价格页（抓取于 2026-12-21）；单位：人民币元 / 百万 tokens。高峰时段为北京时间周一至周五 9:00-12:00、14:00-18:00（未扣除法定节假日）；其余为空闲时段。",
+      "table_cny_per_million_tokens": {
+        "deepseek-flash": {
+          "peak": {
+            "cached_input": 0.04,
+            "uncached_input": 2.0,
+            "output": 8.0
+          },
+          "off_peak": {
+            "cached_input": 0.02,
+            "uncached_input": 1.0,
+            "output": 4.0
+          }
+        },
+        "deepseek-v4-pro": {
+          "peak": {
+            "cached_input": 0.3,
+            "uncached_input": 9.0,
+            "output": 27.0
+          },
+          "off_peak": {
+            "cached_input": 0.15,
+            "uncached_input": 4.5,
+            "output": 13.5
+          }
+        }
+      }
+    }
+  },
+  "manifest_updated_at": "2026-12-21T01:03:31.795+00:00",
+  "runs": [
+    {
+      "scenario": "A",
+      "run_index": 1,
+      "run_id": "20261221-085632-a",
+      "run_dir": "A/20261221-085632-a",
+      "success": true,
+      "task_success": true,
+      "duration_seconds": 18.38,
+      "main_calls": 8,
+      "tester_calls": 8,
+      "planner_calls": 0,
+      "model_calls": 16,
+      "tool_calls": 11,
+      "folds_count": 2,
+      "compressions_count": 0,
+      "total_input_tokens": 76491,
+      "total_cached_tokens": 52736,
+      "total_uncached_tokens": 23755,
+      "total_output_tokens": 4258,
+      "cached_rate": 0.689440587781569,
+      "cost_cny": 0.04184172,
+      "cost_cached_input": 0.00105472,
+      "cost_uncached_input": 0.023755,
+      "cost_output": 0.017032,
+      "peak_context_tokens": 8022,
+      "peak_main_agent_context_tokens": 8022,
+      "stage_pass_rate": 1.0,
+      "stages_passed_first_try": 1,
+      "stage_count": 1,
+      "revisions": 0,
+      "tool_accuracy": 0.18181818181818182,
+      "tool_recall": 1.0,
+      "tool_precision": 0.18181818181818182,
+      "fold_token_savings_est": 647,
+      "fold_token_savings_total_est": 1294,
+      "main_uncached_tokens": 20575,
+      "main_breakdown": {
+        "history_delta": 16540,
+        "injected_requirement": 654,
+        "latest_message": 1007,
+        "other_prefix": 2374,
+        "unattributed": 0
+      },
+      "main_breakdown_share": {
+        "history_delta": 0.8038882138517619,
+        "injected_requirement": 0.0317861482381531,
+        "latest_message": 0.04894289185905225,
+        "other_prefix": 0.11538274605103281,
+        "unattributed": 0.0
+      },
+      "main_cost_cny": 0.02817884,
+      "tester_cost_cny": 0.013662880000000002,
+      "fold_refused": 2,
+      "tool_counts": {
+        "list_files": 1,
+        "read_file": 3,
+        "write_file": 1,
+        "run_command": 1,
+        "fold_tool_result": 4,
+        "request_stage_advance": 1
+      }
+    },
+    {
+      "scenario": "B",
+      "run_index": 1,
+      "run_id": "20261221-085658-b",
+      "run_dir": "B/20261221-085658-b",
+      "success": true,
+      "task_success": true,
+      "duration_seconds": 36.33,
+      "main_calls": 22,
+      "tester_calls": 7,
+      "planner_calls": 0,
+      "model_calls": 29,
+      "tool_calls": 21,
+      "folds_count": 1,
+      "compressions_count": 0,
+      "total_input_tokens": 143716,
+      "total_cached_tokens": 117632,
+      "total_uncached_tokens": 26084,
+      "total_output_tokens": 6390,
+      "cached_rate": 0.8185031590080436,
+      "cost_cny": 0.05399664,
+      "cost_cached_input": 0.00235264,
+      "cost_uncached_input": 0.026084,
+      "cost_output": 0.02556,
+      "peak_context_tokens": 10758,
+      "peak_main_agent_context_tokens": 7066,
+      "stage_pass_rate": 1.0,
+      "stages_passed_first_try": 1,
+      "stage_count": 1,
+      "revisions": 0,
+      "tool_accuracy": 0.8095238095238095,
+      "tool_recall": 1.0,
+      "tool_precision": 0.8095238095238095,
+      "fold_token_savings_est": 0,
+      "fold_token_savings_total_est": 0,
+      "main_uncached_tokens": 19452,
+      "main_breakdown": {
+        "history_delta": 11528,
+        "injected_requirement": 697,
+        "latest_message": 3131,
+        "other_prefix": 4096,
+        "unattributed": 0
+      },
+      "main_breakdown_share": {
+        "history_delta": 0.5926382891219412,
+        "injected_requirement": 0.03583179107546782,
+        "latest_message": 0.16096031256426074,
+        "other_prefix": 0.21056960723833024,
+        "unattributed": 0.0
+      },
+      "main_cost_cny": 0.0294992,
+      "tester_cost_cny": 0.02449744,
+      "fold_refused": 1,
+      "tool_counts": {
+        "read_file": 16,
+        "write_file": 1,
+        "run_command": 1,
+        "fold_tool_result": 2,
+        "request_stage_advance": 1
+      }
+    },
+    {
+      "scenario": "C",
+      "run_index": 1,
+      "run_id": "20261221-085742-c",
+      "run_dir": "C/20261221-085742-c",
+      "success": true,
+      "task_success": true,
+      "duration_seconds": 27.58,
+      "main_calls": 13,
+      "tester_calls": 15,
+      "planner_calls": 0,
+      "model_calls": 28,
+      "tool_calls": 13,
+      "folds_count": 2,
+      "compressions_count": 0,
+      "total_input_tokens": 101538,
+      "total_cached_tokens": 75264,
+      "total_uncached_tokens": 26274,
+      "total_output_tokens": 5663,
+      "cached_rate": 0.7412397329078768,
+      "cost_cny": 0.05043128,
+      "cost_cached_input": 0.0015052800000000001,
+      "cost_uncached_input": 0.026274,
+      "cost_output": 0.022652000000000002,
+      "peak_context_tokens": 6972,
+      "peak_main_agent_context_tokens": 6972,
+      "stage_pass_rate": 1.0,
+      "stages_passed_first_try": 2,
+      "stage_count": 2,
+      "revisions": 0,
+      "tool_accuracy": 0.3076923076923077,
+      "tool_recall": 1.0,
+      "tool_precision": 0.3076923076923077,
+      "fold_token_savings_est": 943,
+      "fold_token_savings_total_est": 7544,
+      "main_uncached_tokens": 20501,
+      "main_breakdown": {
+        "history_delta": 13572,
+        "injected_requirement": 830,
+        "latest_message": 1658,
+        "other_prefix": 4441,
+        "unattributed": 0
+      },
+      "main_breakdown_share": {
+        "history_delta": 0.6620164870006341,
+        "injected_requirement": 0.04048582995951417,
+        "latest_message": 0.08087410370225842,
+        "other_prefix": 0.2166235793375933,
+        "unattributed": 0.0
+      },
+      "main_cost_cny": 0.029743080000000005,
+      "tester_cost_cny": 0.020688199999999997,
+      "fold_refused": 2,
+      "tool_counts": {
+        "read_file": 2,
+        "run_command": 3,
+        "write_file": 2,
+        "fold_tool_result": 4,
+        "request_stage_advance": 2
+      }
+    },
+    {
+      "scenario": "D",
+      "run_index": 1,
+      "run_id": "20261221-085815-d",
+      "run_dir": "D/20261221-085815-d",
+      "success": true,
+      "task_success": true,
+      "duration_seconds": 40.26,
+      "main_calls": 21,
+      "tester_calls": 27,
+      "planner_calls": 0,
+      "model_calls": 48,
+      "tool_calls": 20,
+      "folds_count": 4,
+      "compressions_count": 0,
+      "total_input_tokens": 184591,
+      "total_cached_tokens": 133752,
+      "total_uncached_tokens": 50839,
+      "total_output_tokens": 9669,
+      "cached_rate": 0.7245857056952939,
+      "cost_cny": 0.09219004,
+      "cost_cached_input": 0.00267504,
+      "cost_uncached_input": 0.050839,
+      "cost_output": 0.038676,
+      "peak_context_tokens": 9169,
+      "peak_main_agent_context_tokens": 9169,
+      "stage_pass_rate": 1.0,
+      "stages_passed_first_try": 4,
+      "stage_count": 4,
+      "revisions": 0,
+      "tool_accuracy": 0.2,
+      "tool_recall": 1.0,
+      "tool_precision": 0.2,
+      "fold_token_savings_est": 0,
+      "fold_token_savings_total_est": 0,
+      "main_uncached_tokens": 41150,
+      "main_breakdown": {
+        "history_delta": 31997,
+        "injected_requirement": 1345,
+        "latest_message": 2359,
+        "other_prefix": 5449,
+        "unattributed": 0
+      },
+      "main_breakdown_share": {
+        "history_delta": 0.7775698663426488,
+        "injected_requirement": 0.03268529769137302,
+        "latest_message": 0.05732685297691373,
+        "other_prefix": 0.1324179829890644,
+        "unattributed": 0.0
+      },
+      "main_cost_cny": 0.05287159999999999,
+      "tester_cost_cny": 0.03931844,
+      "fold_refused": 2,
+      "tool_counts": {
+        "write_file": 4,
+        "run_command": 4,
+        "fold_tool_result": 7,
+        "request_stage_advance": 5
+      }
+    },
+    {
+      "scenario": "A",
+      "run_index": 2,
+      "run_id": "20261221-085903-a",
+      "run_dir": "A/20261221-085903-a",
+      "success": true,
+      "task_success": true,
+      "duration_seconds": 14.8,
+      "main_calls": 8,
+      "tester_calls": 4,
+      "planner_calls": 0,
+      "model_calls": 12,
+      "tool_calls": 11,
+      "folds_count": 2,
+      "compressions_count": 0,
+      "total_input_tokens": 46342,
+      "total_cached_tokens": 33152,
+      "total_uncached_tokens": 13190,
+      "total_output_tokens": 2230,
+      "cached_rate": 0.7153769798454965,
+      "cost_cny": 0.02277304,
+      "cost_cached_input": 0.00066304,
+      "cost_uncached_input": 0.01319,
+      "cost_output": 0.00892,
+      "peak_context_tokens": 6038,
+      "peak_main_agent_context_tokens": 6038,
+      "stage_pass_rate": 1.0,
+      "stages_passed_first_try": 1,
+      "stage_count": 1,
+      "revisions": 0,
+      "tool_accuracy": 0.18181818181818182,
+      "tool_recall": 1.0,
+      "tool_precision": 0.18181818181818182,
+      "fold_token_savings_est": 676,
+      "fold_token_savings_total_est": 2028,
+      "main_uncached_tokens": 12320,
+      "main_breakdown": {
+        "history_delta": 10389,
+        "injected_requirement": 112,
+        "latest_message": 932,
+        "other_prefix": 887,
+        "unattributed": 0
+      },
+      "main_breakdown_share": {
+        "history_delta": 0.843262987012987,
+        "injected_requirement": 0.00909090909090909,
+        "latest_message": 0.07564935064935065,
+        "other_prefix": 0.07199675324675325,
+        "unattributed": 0.0
+      },
+      "main_cost_cny": 0.01850288,
+      "tester_cost_cny": 0.00427016,
+      "fold_refused": 2,
+      "tool_counts": {
+        "list_files": 1,
+        "read_file": 3,
+        "write_file": 1,
+        "fold_tool_result": 4,
+        "run_command": 1,
+        "request_stage_advance": 1
+      }
+    },
+    {
+      "scenario": "A",
+      "run_index": 3,
+      "run_id": "20261221-085918-a",
+      "run_dir": "A/20261221-085918-a",
+      "success": true,
+      "task_success": true,
+      "duration_seconds": 14.15,
+      "main_calls": 8,
+      "tester_calls": 7,
+      "planner_calls": 0,
+      "model_calls": 15,
+      "tool_calls": 9,
+      "folds_count": 1,
+      "compressions_count": 0,
+      "total_input_tokens": 66121,
+      "total_cached_tokens": 49152,
+      "total_uncached_tokens": 16969,
+      "total_output_tokens": 3049,
+      "cached_rate": 0.7433644379244113,
+      "cost_cny": 0.03014804,
+      "cost_cached_input": 0.0009830400000000001,
+      "cost_uncached_input": 0.016969,
+      "cost_output": 0.012196,
+      "peak_context_tokens": 7452,
+      "peak_main_agent_context_tokens": 7452,
+      "stage_pass_rate": 1.0,
+      "stages_passed_first_try": 1,
+      "stage_count": 1,
+      "revisions": 0,
+      "tool_accuracy": 0.2222222222222222,
+      "tool_recall": 1.0,
+      "tool_precision": 0.2222222222222222,
+      "fold_token_savings_est": 795,
+      "fold_token_savings_total_est": 1590,
+      "main_uncached_tokens": 15049,
+      "main_breakdown": {
+        "history_delta": 12754,
+        "injected_requirement": 114,
+        "latest_message": 922,
+        "other_prefix": 1259,
+        "unattributed": 0
+      },
+      "main_breakdown_share": {
+        "history_delta": 0.8474981726360555,
+        "injected_requirement": 0.007575254169712273,
+        "latest_message": 0.06126652933749751,
+        "other_prefix": 0.08366004385673467,
+        "unattributed": 0.0
+      },
+      "main_cost_cny": 0.021021639999999998,
+      "tester_cost_cny": 0.0091264,
+      "fold_refused": 1,
+      "tool_counts": {
+        "list_files": 1,
+        "read_file": 3,
+        "write_file": 1,
+        "run_command": 1,
+        "fold_tool_result": 2,
+        "request_stage_advance": 1
+      }
+    },
+    {
+      "scenario": "B",
+      "run_index": 2,
+      "run_id": "20261221-085932-b",
+      "run_dir": "B/20261221-085932-b",
+      "success": true,
+      "task_success": true,
+      "duration_seconds": 45.24,
+      "main_calls": 22,
+      "tester_calls": 14,
+      "planner_calls": 0,
+      "model_calls": 36,
+      "tool_calls": 22,
+      "folds_count": 2,
+      "compressions_count": 0,
+      "total_input_tokens": 182942,
+      "total_cached_tokens": 156288,
+      "total_uncached_tokens": 26654,
+      "total_output_tokens": 8991,
+      "cached_rate": 0.85430354975894,
+      "cost_cny": 0.08357624,
+      "cost_cached_input": 0.00397824,
+      "cost_uncached_input": 0.035094,
+      "cost_output": 0.044504,
+      "peak_context_tokens": 9286,
+      "peak_main_agent_context_tokens": 7519,
+      "stage_pass_rate": 1.0,
+      "stages_passed_first_try": 1,
+      "stage_count": 1,
+      "revisions": 0,
+      "tool_accuracy": 0.7727272727272727,
+      "tool_recall": 1.0,
+      "tool_precision": 0.7727272727272727,
+      "fold_token_savings_est": 0,
+      "fold_token_savings_total_est": 0,
+      "main_uncached_tokens": 18613,
+      "main_breakdown": {
+        "history_delta": 12186,
+        "injected_requirement": 92,
+        "latest_message": 3038,
+        "other_prefix": 3297,
+        "unattributed": 0
+      },
+      "main_breakdown_share": {
+        "history_delta": 0.654703701713856,
+        "injected_requirement": 0.004942781926610434,
+        "latest_message": 0.16321925535915757,
+        "other_prefix": 0.17713426100037608,
+        "unattributed": 0.0
+      },
+      "main_cost_cny": 0.035486960000000005,
+      "tester_cost_cny": 0.04808927999999999,
+      "fold_refused": 1,
+      "tool_counts": {
+        "read_file": 16,
+        "write_file": 1,
+        "run_command": 1,
+        "fold_tool_result": 3,
+        "request_stage_advance": 1
+      }
+    },
+    {
+      "scenario": "B",
+      "run_index": 3,
+      "run_id": "20261221-090017-b",
+      "run_dir": "B/20261221-090017-b",
+      "success": true,
+      "task_success": true,
+      "duration_seconds": 42.35,
+      "main_calls": 22,
+      "tester_calls": 5,
+      "planner_calls": 0,
+      "model_calls": 27,
+      "tool_calls": 22,
+      "folds_count": 2,
+      "compressions_count": 0,
+      "total_input_tokens": 118750,
+      "total_cached_tokens": 96384,
+      "total_uncached_tokens": 22366,
+      "total_output_tokens": 4841,
+      "cached_rate": 0.8116547368421053,
+      "cost_cny": 0.08731536,
+      "cost_cached_input": 0.0038553600000000004,
+      "cost_uncached_input": 0.044732,
+      "cost_output": 0.038728,
+      "peak_context_tokens": 8120,
+      "peak_main_agent_context_tokens": 7407,
+      "stage_pass_rate": 1.0,
+      "stages_passed_first_try": 1,
+      "stage_count": 1,
+      "revisions": 0,
+      "tool_accuracy": 0.7727272727272727,
+      "tool_recall": 1.0,
+      "tool_precision": 0.7727272727272727,
+      "fold_token_savings_est": 0,
+      "fold_token_savings_total_est": 0,
+      "main_uncached_tokens": 18316,
+      "main_breakdown": {
+        "history_delta": 12866,
+        "injected_requirement": 93,
+        "latest_message": 2988,
+        "other_prefix": 2369,
+        "unattributed": 0
+      },
+      "main_breakdown_share": {
+        "history_delta": 0.7024459488971391,
+        "injected_requirement": 0.005077527844507534,
+        "latest_message": 0.16313605590740338,
+        "other_prefix": 0.12934046735094998,
+        "unattributed": 0.0
+      },
+      "main_cost_cny": 0.05776608,
+      "tester_cost_cny": 0.029549279999999997,
+      "fold_refused": 1,
+      "tool_counts": {
+        "read_file": 16,
+        "write_file": 1,
+        "run_command": 1,
+        "fold_tool_result": 3,
+        "request_stage_advance": 1
+      }
+    },
+    {
+      "scenario": "C",
+      "run_index": 2,
+      "run_id": "20261221-090100-c",
+      "run_dir": "C/20261221-090100-c",
+      "success": true,
+      "task_success": true,
+      "duration_seconds": 31.3,
+      "main_calls": 12,
+      "tester_calls": 9,
+      "planner_calls": 0,
+      "model_calls": 21,
+      "tool_calls": 12,
+      "folds_count": 3,
+      "compressions_count": 0,
+      "total_input_tokens": 80218,
+      "total_cached_tokens": 60160,
+      "total_uncached_tokens": 20058,
+      "total_output_tokens": 4117,
+      "cached_rate": 0.7499563688947618,
+      "cost_cny": 0.0754584,
+      "cost_cached_input": 0.0024064,
+      "cost_uncached_input": 0.040116,
+      "cost_output": 0.032936,
+      "peak_context_tokens": 6213,
+      "peak_main_agent_context_tokens": 6213,
+      "stage_pass_rate": 1.0,
+      "stages_passed_first_try": 2,
+      "stage_count": 2,
+      "revisions": 0,
+      "tool_accuracy": 0.3333333333333333,
+      "tool_recall": 1.0,
+      "tool_precision": 0.3333333333333333,
+      "fold_token_savings_est": 3013,
+      "fold_token_savings_total_est": 21091,
+      "main_uncached_tokens": 16944,
+      "main_breakdown": {
+        "history_delta": 14015,
+        "injected_requirement": 235,
+        "latest_message": 1375,
+        "other_prefix": 1319,
+        "unattributed": 0
+      },
+      "main_breakdown_share": {
+        "history_delta": 0.8271364494806421,
+        "injected_requirement": 0.013869216241737488,
+        "latest_message": 0.08114966949952786,
+        "other_prefix": 0.07784466477809254,
+        "unattributed": 0.0
+      },
+      "main_cost_cny": 0.046845439999999995,
+      "tester_cost_cny": 0.02861296,
+      "fold_refused": 1,
+      "tool_counts": {
+        "read_file": 2,
+        "write_file": 2,
+        "run_command": 2,
+        "fold_tool_result": 4,
+        "request_stage_advance": 2
+      }
+    },
+    {
+      "scenario": "C",
+      "run_index": 3,
+      "run_id": "20261221-090131-c",
+      "run_dir": "C/20261221-090131-c",
+      "success": true,
+      "task_success": true,
+      "duration_seconds": 18.87,
+      "main_calls": 11,
+      "tester_calls": 9,
+      "planner_calls": 0,
+      "model_calls": 20,
+      "tool_calls": 13,
+      "folds_count": 2,
+      "compressions_count": 0,
+      "total_input_tokens": 69456,
+      "total_cached_tokens": 51072,
+      "total_uncached_tokens": 18384,
+      "total_output_tokens": 4157,
+      "cached_rate": 0.7353144436765722,
+      "cost_cny": 0.07206688,
+      "cost_cached_input": 0.00204288,
+      "cost_uncached_input": 0.036768,
+      "cost_output": 0.033256,
+      "peak_context_tokens": 5549,
+      "peak_main_agent_context_tokens": 5549,
+      "stage_pass_rate": 1.0,
+      "stages_passed_first_try": 2,
+      "stage_count": 2,
+      "revisions": 0,
+      "tool_accuracy": 0.3076923076923077,
+      "tool_recall": 1.0,
+      "tool_precision": 0.3076923076923077,
+      "fold_token_savings_est": 1018,
+      "fold_token_savings_total_est": 5828,
+      "main_uncached_tokens": 15482,
+      "main_breakdown": {
+        "history_delta": 12757,
+        "injected_requirement": 247,
+        "latest_message": 1276,
+        "other_prefix": 1202,
+        "unattributed": 0
+      },
+      "main_breakdown_share": {
+        "history_delta": 0.8239891486887999,
+        "injected_requirement": 0.01595401110967575,
+        "latest_message": 0.08241829221030875,
+        "other_prefix": 0.07763854799121561,
+        "unattributed": 0.0
+      },
+      "main_cost_cny": 0.043994399999999996,
+      "tester_cost_cny": 0.028072480000000004,
+      "fold_refused": 1,
+      "tool_counts": {
+        "list_files": 1,
+        "read_file": 3,
+        "write_file": 2,
+        "fold_tool_result": 3,
+        "run_command": 2,
+        "request_stage_advance": 2
+      }
+    },
+    {
+      "scenario": "D",
+      "run_index": 2,
+      "run_id": "20261221-090150-d",
+      "run_dir": "D/20261221-090150-d",
+      "success": true,
+      "task_success": true,
+      "duration_seconds": 51.93,
+      "main_calls": 20,
+      "tester_calls": 28,
+      "planner_calls": 0,
+      "model_calls": 48,
+      "tool_calls": 19,
+      "folds_count": 4,
+      "compressions_count": 0,
+      "total_input_tokens": 190076,
+      "total_cached_tokens": 145408,
+      "total_uncached_tokens": 44668,
+      "total_output_tokens": 9073,
+      "cached_rate": 0.7649992634525137,
+      "cost_cny": 0.16773632,
+      "cost_cached_input": 0.00581632,
+      "cost_uncached_input": 0.089336,
+      "cost_output": 0.072584,
+      "peak_context_tokens": 9223,
+      "peak_main_agent_context_tokens": 9223,
+      "stage_pass_rate": 1.0,
+      "stages_passed_first_try": 4,
+      "stage_count": 4,
+      "revisions": 0,
+      "tool_accuracy": 0.21052631578947367,
+      "tool_recall": 1.0,
+      "tool_precision": 0.21052631578947367,
+      "fold_token_savings_est": 0,
+      "fold_token_savings_total_est": 0,
+      "main_uncached_tokens": 34366,
+      "main_breakdown": {
+        "history_delta": 27479,
+        "injected_requirement": 652,
+        "latest_message": 2046,
+        "other_prefix": 4189,
+        "unattributed": 0
+      },
+      "main_breakdown_share": {
+        "history_delta": 0.7995984403189199,
+        "injected_requirement": 0.018972240004655763,
+        "latest_message": 0.059535587499272534,
+        "other_prefix": 0.12189373217715184,
+        "unattributed": 0.0
+      },
+      "main_cost_cny": 0.09429520000000001,
+      "tester_cost_cny": 0.07344112000000001,
+      "fold_refused": 2,
+      "tool_counts": {
+        "list_files": 1,
+        "write_file": 4,
+        "run_command": 4,
+        "fold_tool_result": 6,
+        "request_stage_advance": 4
+      }
+    },
+    {
+      "scenario": "D",
+      "run_index": 3,
+      "run_id": "20261221-090242-d",
+      "run_dir": "D/20261221-090242-d",
+      "success": true,
+      "task_success": true,
+      "duration_seconds": 49.31,
+      "main_calls": 20,
+      "tester_calls": 19,
+      "planner_calls": 0,
+      "model_calls": 39,
+      "tool_calls": 22,
+      "folds_count": 7,
+      "compressions_count": 0,
+      "total_input_tokens": 176932,
+      "total_cached_tokens": 127616,
+      "total_uncached_tokens": 49316,
+      "total_output_tokens": 8460,
+      "cached_rate": 0.7212714489182285,
+      "cost_cny": 0.17141664,
+      "cost_cached_input": 0.0051046400000000006,
+      "cost_uncached_input": 0.098632,
+      "cost_output": 0.06768,
+      "peak_context_tokens": 11231,
+      "peak_main_agent_context_tokens": 11231,
+      "stage_pass_rate": 1.0,
+      "stages_passed_first_try": 4,
+      "stage_count": 4,
+      "revisions": 0,
+      "tool_accuracy": 0.18181818181818182,
+      "tool_recall": 1.0,
+      "tool_precision": 0.18181818181818182,
+      "fold_token_savings_est": 0,
+      "fold_token_savings_total_est": 0,
+      "main_uncached_tokens": 41318,
+      "main_breakdown": {
+        "history_delta": 33506,
+        "injected_requirement": 640,
+        "latest_message": 2072,
+        "other_prefix": 5100,
+        "unattributed": 0
+      },
+      "main_breakdown_share": {
+        "history_delta": 0.8109298610774965,
+        "injected_requirement": 0.015489617116026913,
+        "latest_message": 0.05014763541313713,
+        "other_prefix": 0.12343288639333946,
+        "unattributed": 0.0
+      },
+      "main_cost_cny": 0.11806863999999997,
+      "tester_cost_cny": 0.05334799999999999,
+      "fold_refused": 3,
+      "tool_counts": {
+        "write_file": 4,
+        "run_command": 4,
+        "fold_tool_result": 10,
+        "request_stage_advance": 4
+      }
+    }
+  ],
+  "means": {
+    "A": {
+      "scenario": "A",
+      "runs": 3,
+      "success_rate": 1.0,
+      "median_cost_cny": 0.03014804,
+      "main_breakdown": {
+        "history_delta": 13227.666666666666,
+        "injected_requirement": 293.3333333333333,
+        "latest_message": 953.6666666666666,
+        "other_prefix": 1506.6666666666667,
+        "unattributed": 0.0
+      },
+      "main_breakdown_share": {
+        "history_delta": 0.8276948106123811,
+        "injected_requirement": 0.018354747205072585,
+        "latest_message": 0.05967378608376439,
+        "other_prefix": 0.09427665609878191,
+        "unattributed": 0.0
+      },
+      "tool_counts_mean": {
+        "fold_tool_result": 3.3333333333333335,
+        "list_files": 1,
+        "read_file": 3,
+        "request_stage_advance": 1,
+        "run_command": 1,
+        "write_file": 1
+      },
+      "main_calls": 8,
+      "tester_calls": 6.333333333333333,
+      "planner_calls": 0,
+      "model_calls": 14.333333333333334,
+      "tool_calls": 10.333333333333334,
+      "folds_count": 1.6666666666666667,
+      "compressions_count": 0,
+      "total_input_tokens": 62984.666666666664,
+      "total_cached_tokens": 45013.333333333336,
+      "total_uncached_tokens": 17971.333333333332,
+      "total_output_tokens": 3179,
+      "cached_rate": 0.716060668517159,
+      "cost_cny": 0.0315876,
+      "cost_cached_input": 0.0009002666666666668,
+      "cost_uncached_input": 0.017971333333333332,
+      "cost_output": 0.012716,
+      "peak_context_tokens": 7170.666666666667,
+      "peak_main_agent_context_tokens": 7170.666666666667,
+      "stage_pass_rate": 1.0,
+      "tool_accuracy": 0.19528619528619529,
+      "tool_recall": 1.0,
+      "tool_precision": 0.19528619528619529,
+      "fold_token_savings_est": 706,
+      "fold_token_savings_total_est": 1637.3333333333333,
+      "main_uncached_tokens": 15981.333333333334,
+      "main_cost_cny": 0.022567786666666666,
+      "tester_cost_cny": 0.009019813333333335,
+      "fold_refused": 1.6666666666666667,
+      "duration_seconds": 15.776666666666667
+    },
+    "B": {
+      "scenario": "B",
+      "runs": 3,
+      "success_rate": 1.0,
+      "median_cost_cny": 0.08357624,
+      "main_breakdown": {
+        "history_delta": 12193.333333333334,
+        "injected_requirement": 294.0,
+        "latest_message": 3052.3333333333335,
+        "other_prefix": 3254.0,
+        "unattributed": 0.0
+      },
+      "main_breakdown_share": {
+        "history_delta": 0.6488001277025949,
+        "injected_requirement": 0.01564356786860822,
+        "latest_message": 0.162412869583725,
+        "other_prefix": 0.17314343484507191,
+        "unattributed": 0.0
+      },
+      "tool_counts_mean": {
+        "fold_tool_result": 2.6666666666666665,
+        "read_file": 16,
+        "request_stage_advance": 1,
+        "run_command": 1,
+        "write_file": 1
+      },
+      "main_calls": 22,
+      "tester_calls": 8.666666666666666,
+      "planner_calls": 0,
+      "model_calls": 30.666666666666668,
+      "tool_calls": 21.666666666666668,
+      "folds_count": 1.6666666666666667,
+      "compressions_count": 0,
+      "total_input_tokens": 148469.33333333334,
+      "total_cached_tokens": 123434.66666666667,
+      "total_uncached_tokens": 25034.666666666668,
+      "total_output_tokens": 6740.666666666667,
+      "cached_rate": 0.8281538152030297,
+      "cost_cny": 0.07496274666666666,
+      "cost_cached_input": 0.0033954133333333335,
+      "cost_uncached_input": 0.03530333333333333,
+      "cost_output": 0.036264,
+      "peak_context_tokens": 9388,
+      "peak_main_agent_context_tokens": 7330.666666666667,
+      "stage_pass_rate": 1.0,
+      "tool_accuracy": 0.784992784992785,
+      "tool_recall": 1.0,
+      "tool_precision": 0.784992784992785,
+      "fold_token_savings_est": 0,
+      "fold_token_savings_total_est": 0,
+      "main_uncached_tokens": 18793.666666666668,
+      "main_cost_cny": 0.04091741333333333,
+      "tester_cost_cny": 0.03404533333333333,
+      "fold_refused": 1,
+      "duration_seconds": 41.306666666666665
+    },
+    "C": {
+      "scenario": "C",
+      "runs": 3,
+      "success_rate": 1.0,
+      "median_cost_cny": 0.07206688,
+      "main_breakdown": {
+        "history_delta": 13448.0,
+        "injected_requirement": 437.3333333333333,
+        "latest_message": 1436.3333333333333,
+        "other_prefix": 2320.6666666666665,
+        "unattributed": 0.0
+      },
+      "main_breakdown_share": {
+        "history_delta": 0.7622574489391049,
+        "injected_requirement": 0.02478886012810097,
+        "latest_message": 0.08141402308840479,
+        "other_prefix": 0.13153966784438945,
+        "unattributed": 0.0
+      },
+      "tool_counts_mean": {
+        "fold_tool_result": 3.6666666666666665,
+        "list_files": 0.3333333333333333,
+        "read_file": 2.3333333333333335,
+        "request_stage_advance": 2,
+        "run_command": 2.3333333333333335,
+        "write_file": 2
+      },
+      "main_calls": 12,
+      "tester_calls": 11,
+      "planner_calls": 0,
+      "model_calls": 23,
+      "tool_calls": 12.666666666666666,
+      "folds_count": 2.3333333333333335,
+      "compressions_count": 0,
+      "total_input_tokens": 83737.33333333333,
+      "total_cached_tokens": 62165.333333333336,
+      "total_uncached_tokens": 21572,
+      "total_output_tokens": 4645.666666666667,
+      "cached_rate": 0.7421701818264036,
+      "cost_cny": 0.06598551999999999,
+      "cost_cached_input": 0.001984853333333333,
+      "cost_uncached_input": 0.034386,
+      "cost_output": 0.029614666666666668,
+      "peak_context_tokens": 6244.666666666667,
+      "peak_main_agent_context_tokens": 6244.666666666667,
+      "stage_pass_rate": 1.0,
+      "tool_accuracy": 0.3162393162393162,
+      "tool_recall": 1.0,
+      "tool_precision": 0.3162393162393162,
+      "fold_token_savings_est": 1658,
+      "fold_token_savings_total_est": 11487.666666666666,
+      "main_uncached_tokens": 17642.333333333332,
+      "main_cost_cny": 0.040194306666666665,
+      "tester_cost_cny": 0.025791213333333333,
+      "fold_refused": 1.3333333333333333,
+      "duration_seconds": 25.916666666666668
+    },
+    "D": {
+      "scenario": "D",
+      "runs": 3,
+      "success_rate": 1.0,
+      "median_cost_cny": 0.16773632,
+      "main_breakdown": {
+        "history_delta": 30994.0,
+        "injected_requirement": 879.0,
+        "latest_message": 2159.0,
+        "other_prefix": 4912.666666666667,
+        "unattributed": 0.0
+      },
+      "main_breakdown_share": {
+        "history_delta": 0.795847099303285,
+        "injected_requirement": 0.022570484619203315,
+        "latest_message": 0.05543762945717856,
+        "other_prefix": 0.12614478662033313,
+        "unattributed": 0.0
+      },
+      "tool_counts_mean": {
+        "fold_tool_result": 7.666666666666667,
+        "list_files": 0.3333333333333333,
+        "request_stage_advance": 4.333333333333333,
+        "run_command": 4,
+        "write_file": 4
+      },
+      "main_calls": 20.333333333333332,
+      "tester_calls": 24.666666666666668,
+      "planner_calls": 0,
+      "model_calls": 45,
+      "tool_calls": 20.333333333333332,
+      "folds_count": 5,
+      "compressions_count": 0,
+      "total_input_tokens": 183866.33333333334,
+      "total_cached_tokens": 135592,
+      "total_uncached_tokens": 48274.333333333336,
+      "total_output_tokens": 9067.333333333334,
+      "cached_rate": 0.7369521393553453,
+      "cost_cny": 0.143781,
+      "cost_cached_input": 0.0045320000000000004,
+      "cost_uncached_input": 0.07960233333333333,
+      "cost_output": 0.05964666666666667,
+      "peak_context_tokens": 9874.333333333334,
+      "peak_main_agent_context_tokens": 9874.333333333334,
+      "stage_pass_rate": 1.0,
+      "tool_accuracy": 0.1974481658692185,
+      "tool_recall": 1.0,
+      "tool_precision": 0.1974481658692185,
+      "fold_token_savings_est": 0,
+      "fold_token_savings_total_est": 0,
+      "main_uncached_tokens": 38944.666666666664,
+      "main_cost_cny": 0.08841181333333333,
+      "tester_cost_cny": 0.05536918666666667,
+      "fold_refused": 2.3333333333333335,
+      "duration_seconds": 47.166666666666664
+    }
+  },
+  "details": [
+    {
+      "scenario": "A",
+      "run_index": 1,
+      "run_id": "20261221-085632-a",
+      "run_dir": "A/20261221-085632-a",
+      "main_breakdown": {
+        "history_delta": 16540,
+        "injected_requirement": 654,
+        "latest_message": 1007,
+        "other_prefix": 2374,
+        "unattributed": 0
+      },
+      "fold_events": [
+        {
+          "seq": 25,
+          "ts": "2026-12-21T00:56:38.381+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_00_ET_eU8w4PmpGf7wIUXxgBAU1721",
+          "tool_name": "read_file",
+          "effect": "read",
+          "factual_summary": "read_file path=\"legacy_pricing.py\" lines=1-60/1655 chars=1713 sha256=0e3c869fdbab",
+          "reason": "文件开头 1-60 行仅为重复模式样例，目标函数实现已在 810-819 与 1569-1578 行确认并计算完成，此片段不再需要",
+          "folded_content": "[已折叠｜只读结果｜read_file｜id=call_00_ET_eU8w4PmpGf7wIUXxgBAU1721｜要点：read_file path=\"legacy_pricing.py\" lines=1-60/1655 chars=1713 sha256=0e3c869fdbab｜原因：文件开头 1-60 行仅为重复模式样例，目标函数实现已在 810-819 与 1569-1578 行确认并计算完成，此片段不再需要｜原始结果见日志 events.jsonl#8]",
+          "raw_ref": "events.jsonl#8",
+          "stage_id": "S1"
+        },
+        {
+          "seq": 27,
+          "ts": "2026-12-21T00:56:38.382+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_01_ET_5iyfHNm3P4zEk3Qob0tR7274",
+          "tool_name": "list_files",
+          "effect": "read",
+          "factual_summary": "list_files pattern=\"**/*\" -> 1 个文件",
+          "reason": "初始工作区文件清单已无参考价值（仅 legacy_pricing.py，交付物 answers.txt 已写出）",
+          "folded_content": "[已折叠｜只读结果｜list_files｜id=call_01_ET_5iyfHNm3P4zEk3Qob0tR7274｜要点：list_files pattern=\"**/*\" -> 1 个文件｜原因：初始工作区文件清单已无参考价值（仅 legacy_pricing.py，交付物 answers.txt 已写出）｜原始结果见日志 events.jsonl#7]",
+          "raw_ref": "events.jsonl#7",
+          "stage_id": "S1"
+        }
+      ],
+      "transitions": [
+        {
+          "seq": 41,
+          "ts": "2026-12-21T00:56:49.500+00:00",
+          "event": "stage_transition",
+          "stage_id": "S1",
+          "next_stage_id": null,
+          "attempt": 1,
+          "all_complete": true,
+          "plan_revision": 0,
+          "transition_count": 1
+        }
+      ],
+      "scenario_detail": {
+        "total_lines": 1655,
+        "read_ranges": [
+          {
+            "path": "legacy_pricing.py",
+            "start_line": 1,
+            "end_line": 60,
+            "total_lines": 1655,
+            "summary": "read_file path=\"legacy_pricing.py\" lines=1-60/1655 chars=1713 sha256=0e3c869fdbab",
+            "raw_chars": 2296
+          },
+          {
+            "path": "legacy_pricing.py",
+            "start_line": 1540,
+            "end_line": 1655,
+            "total_lines": 1655,
+            "summary": "read_file path=\"legacy_pricing.py\" lines=1540-1655/1655 chars=3105 sha256=0e3c869fdbab",
+            "raw_chars": 4119
+          },
+          {
+            "path": "legacy_pricing.py",
+            "start_line": 790,
+            "end_line": 860,
+            "total_lines": 1655,
+            "summary": "read_file path=\"legacy_pricing.py\" lines=790-860/1655 chars=1934 sha256=0e3c869fdbab",
+            "raw_chars": 2601
+          }
+        ],
+        "range_count": 3,
+        "requested_lines": 247,
+        "covered_lines": 247,
+        "coverage_ratio": 0.14924471299093656,
+        "overlap_lines": 0,
+        "full_range_reads": 0,
+        "raw_chars_sum": 9016
+      }
+    },
+    {
+      "scenario": "B",
+      "run_index": 1,
+      "run_id": "20261221-085658-b",
+      "run_dir": "B/20261221-085658-b",
+      "main_breakdown": {
+        "history_delta": 11528,
+        "injected_requirement": 697,
+        "latest_message": 3131,
+        "other_prefix": 4096,
+        "unattributed": 0
+      },
+      "fold_events": [
+        {
+          "seq": 64,
+          "ts": "2026-12-21T00:57:19.138+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_00_ET_SrZSFCBhlGKoCiv7kiY13431",
+          "tool_name": "read_file",
+          "effect": "read",
+          "factual_summary": "read_file path=\"data/node_15_9fd548.txt\" lines=1-3/3 chars=39 sha256=7a15a01d034b",
+          "reason": "data/node_15_9fd548.txt 的内容已提取并写入 summary.json，原始读取结果不再需要",
+          "folded_content": "[已折叠｜只读结果｜read_file｜id=call_00_ET_SrZSFCBhlGKoCiv7kiY13431｜要点：read_file path=\"data/node_15_9fd548.txt\" lines=1-3/3 chars=39 sha256=7a15a01d034b｜原因：data/node_15_9fd548.txt 的内容已提取并写入 summary.json，原始读取结果不再需要｜原始结果见日志 events.jsonl#52]",
+          "raw_ref": "events.jsonl#52",
+          "stage_id": "S1"
+        }
+      ],
+      "transitions": [
+        {
+          "seq": 77,
+          "ts": "2026-12-21T00:57:34.039+00:00",
+          "event": "stage_transition",
+          "stage_id": "S1",
+          "next_stage_id": null,
+          "attempt": 1,
+          "all_complete": true,
+          "plan_revision": 0,
+          "transition_count": 1
+        }
+      ],
+      "scenario_detail": {
+        "rounds": [
+          {
+            "round": 1,
+            "call_index": 1,
+            "stage_id": "S1",
+            "input_tokens_total": 2487,
+            "cached_tokens": 384,
+            "uncached_tokens": 2103,
+            "breakdown": {
+              "history_delta": 112,
+              "injected_requirement": 661,
+              "latest_message": 105,
+              "other_prefix": 1225,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 1,
+            "system_changed": true,
+            "cost_cny": 0.0023026799999999997
+          },
+          {
+            "round": 2,
+            "call_index": 2,
+            "stage_id": "S1",
+            "input_tokens_total": 2623,
+            "cached_tokens": 2176,
+            "uncached_tokens": 447,
+            "breakdown": {
+              "history_delta": 180,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 116,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 3,
+            "system_changed": false,
+            "cost_cny": 0.0007025200000000001
+          },
+          {
+            "round": 3,
+            "call_index": 3,
+            "stage_id": "S1",
+            "input_tokens_total": 2770,
+            "cached_tokens": 2304,
+            "uncached_tokens": 466,
+            "breakdown": {
+              "history_delta": 181,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 134,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 5,
+            "system_changed": false,
+            "cost_cny": 0.0006960800000000001
+          },
+          {
+            "round": 4,
+            "call_index": 4,
+            "stage_id": "S1",
+            "input_tokens_total": 2909,
+            "cached_tokens": 2432,
+            "uncached_tokens": 477,
+            "breakdown": {
+              "history_delta": 180,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 146,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 7,
+            "system_changed": false,
+            "cost_cny": 0.00070964
+          },
+          {
+            "round": 5,
+            "call_index": 5,
+            "stage_id": "S1",
+            "input_tokens_total": 3050,
+            "cached_tokens": 2560,
+            "uncached_tokens": 490,
+            "breakdown": {
+              "history_delta": 190,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 149,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 9,
+            "system_changed": false,
+            "cost_cny": 0.0007292
+          },
+          {
+            "round": 6,
+            "call_index": 6,
+            "stage_id": "S1",
+            "input_tokens_total": 3192,
+            "cached_tokens": 2688,
+            "uncached_tokens": 504,
+            "breakdown": {
+              "history_delta": 179,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 174,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 11,
+            "system_changed": false,
+            "cost_cny": 0.00082976
+          },
+          {
+            "round": 7,
+            "call_index": 7,
+            "stage_id": "S1",
+            "input_tokens_total": 3353,
+            "cached_tokens": 3072,
+            "uncached_tokens": 281,
+            "breakdown": {
+              "history_delta": 150,
+              "injected_requirement": 0,
+              "latest_message": 131,
+              "other_prefix": 0,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 13,
+            "system_changed": false,
+            "cost_cny": 0.00052644
+          },
+          {
+            "round": 8,
+            "call_index": 8,
+            "stage_id": "S1",
+            "input_tokens_total": 3490,
+            "cached_tokens": 3072,
+            "uncached_tokens": 418,
+            "breakdown": {
+              "history_delta": 178,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 89,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 15,
+            "system_changed": false,
+            "cost_cny": 0.0006594400000000001
+          },
+          {
+            "round": 9,
+            "call_index": 9,
+            "stage_id": "S1",
+            "input_tokens_total": 3627,
+            "cached_tokens": 3200,
+            "uncached_tokens": 427,
+            "breakdown": {
+              "history_delta": 178,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 98,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 17,
+            "system_changed": false,
+            "cost_cny": 0.000675
+          },
+          {
+            "round": 10,
+            "call_index": 10,
+            "stage_id": "S1",
+            "input_tokens_total": 3769,
+            "cached_tokens": 3328,
+            "uncached_tokens": 441,
+            "breakdown": {
+              "history_delta": 181,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 109,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 19,
+            "system_changed": false,
+            "cost_cny": 0.00069556
+          },
+          {
+            "round": 11,
+            "call_index": 11,
+            "stage_id": "S1",
+            "input_tokens_total": 3911,
+            "cached_tokens": 3456,
+            "uncached_tokens": 455,
+            "breakdown": {
+              "history_delta": 178,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 126,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 21,
+            "system_changed": false,
+            "cost_cny": 0.0007401199999999999
+          },
+          {
+            "round": 12,
+            "call_index": 12,
+            "stage_id": "S1",
+            "input_tokens_total": 4058,
+            "cached_tokens": 3584,
+            "uncached_tokens": 474,
+            "breakdown": {
+              "history_delta": 172,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 151,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 23,
+            "system_changed": false,
+            "cost_cny": 0.00072968
+          },
+          {
+            "round": 13,
+            "call_index": 13,
+            "stage_id": "S1",
+            "input_tokens_total": 4199,
+            "cached_tokens": 3712,
+            "uncached_tokens": 487,
+            "breakdown": {
+              "history_delta": 178,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 158,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 25,
+            "system_changed": false,
+            "cost_cny": 0.0007452400000000001
+          },
+          {
+            "round": 14,
+            "call_index": 14,
+            "stage_id": "S1",
+            "input_tokens_total": 4340,
+            "cached_tokens": 3840,
+            "uncached_tokens": 500,
+            "breakdown": {
+              "history_delta": 182,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 167,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 27,
+            "system_changed": false,
+            "cost_cny": 0.0007688
+          },
+          {
+            "round": 15,
+            "call_index": 15,
+            "stage_id": "S1",
+            "input_tokens_total": 4486,
+            "cached_tokens": 4224,
+            "uncached_tokens": 262,
+            "breakdown": {
+              "history_delta": 146,
+              "injected_requirement": 0,
+              "latest_message": 116,
+              "other_prefix": 0,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 29,
+            "system_changed": false,
+            "cost_cny": 0.0005304800000000001
+          },
+          {
+            "round": 16,
+            "call_index": 16,
+            "stage_id": "S1",
+            "input_tokens_total": 4624,
+            "cached_tokens": 4224,
+            "uncached_tokens": 400,
+            "breakdown": {
+              "history_delta": 181,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 68,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 31,
+            "system_changed": false,
+            "cost_cny": 0.00066848
+          },
+          {
+            "round": 17,
+            "call_index": 17,
+            "stage_id": "S1",
+            "input_tokens_total": 4757,
+            "cached_tokens": 4352,
+            "uncached_tokens": 405,
+            "breakdown": {
+              "history_delta": 174,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 80,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 33,
+            "system_changed": false,
+            "cost_cny": 0.00260404
+          },
+          {
+            "round": 18,
+            "call_index": 18,
+            "stage_id": "S1",
+            "input_tokens_total": 5358,
+            "cached_tokens": 4480,
+            "uncached_tokens": 878,
+            "breakdown": {
+              "history_delta": 423,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 304,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 35,
+            "system_changed": false,
+            "cost_cny": 0.0016956
+          },
+          {
+            "round": 19,
+            "call_index": 19,
+            "stage_id": "S1",
+            "input_tokens_total": 5720,
+            "cached_tokens": 5248,
+            "uncached_tokens": 472,
+            "breakdown": {
+              "history_delta": 326,
+              "injected_requirement": 0,
+              "latest_message": 146,
+              "other_prefix": 0,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 37,
+            "system_changed": false,
+            "cost_cny": 0.0016729599999999998
+          },
+          {
+            "round": 20,
+            "call_index": 20,
+            "stage_id": "S1",
+            "input_tokens_total": 6689,
+            "cached_tokens": 5376,
+            "uncached_tokens": 1313,
+            "breakdown": {
+              "history_delta": 813,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 349,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 39,
+            "system_changed": false,
+            "cost_cny": 0.00186852
+          },
+          {
+            "round": 21,
+            "call_index": 21,
+            "stage_id": "S1",
+            "input_tokens_total": 7066,
+            "cached_tokens": 4352,
+            "uncached_tokens": 2714,
+            "breakdown": {
+              "history_delta": 2111,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 452,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 41,
+            "system_changed": false,
+            "cost_cny": 0.00290504
+          },
+          {
+            "round": 22,
+            "call_index": 29,
+            "stage_id": "",
+            "input_tokens_total": 5934,
+            "cached_tokens": 896,
+            "uncached_tokens": 5038,
+            "breakdown": {
+              "history_delta": 4935,
+              "injected_requirement": 36,
+              "latest_message": 66,
+              "other_prefix": 1,
+              "unattributed": 0
+            },
+            "reminder_tokens": 73,
+            "history_messages_in_request": 43,
+            "system_changed": true,
+            "cost_cny": 0.00604392
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "C",
+      "run_index": 1,
+      "run_id": "20261221-085742-c",
+      "run_dir": "C/20261221-085742-c",
+      "main_breakdown": {
+        "history_delta": 13572,
+        "injected_requirement": 830,
+        "latest_message": 1658,
+        "other_prefix": 4441,
+        "unattributed": 0
+      },
+      "fold_events": [
+        {
+          "seq": 20,
+          "ts": "2026-12-21T00:57:44.942+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_01_VsHVRlMiT1f0k1o19uY37908",
+          "tool_name": "read_file",
+          "effect": "read",
+          "factual_summary": "read_file path=\"data/archive_dump.log\" lines=1-40/121 chars=2599 sha256=d01d9425f943",
+          "reason": "data/archive_dump.log 前 40 行为无关归档事件，末尾状态标记已由尾部行提取确认，原始内容不再需要。",
+          "folded_content": "[已折叠｜只读结果｜read_file｜id=call_01_VsHVRlMiT1f0k1o19uY37908｜要点：read_file path=\"data/archive_dump.log\" lines=1-40/121 chars=2599 sha256=d01d9425f943｜原因：data/archive_dump.log 前 40 行为无关归档事件，末尾状态标记已由尾部行提取确认，原始内容不再需要。｜原始结果见日志 events.jsonl#7]",
+          "raw_ref": "events.jsonl#7",
+          "stage_id": "S1"
+        },
+        {
+          "seq": 50,
+          "ts": "2026-12-21T00:57:58.145+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_00_ft4rwg407THRtPBGlM551937",
+          "tool_name": "read_file",
+          "effect": "read",
+          "factual_summary": "read_file path=\"data/active.csv\" lines=1-3/3 chars=27 sha256=6a63e47dbddb",
+          "reason": "data/active.csv 内容（name,value / alpha,17 / beta,42）已写入 REPORT.md 并通过断言校验，原始读取结果不再需要。",
+          "folded_content": "[已折叠｜只读结果｜read_file｜id=call_00_ft4rwg407THRtPBGlM551937｜要点：read_file path=\"data/active.csv\" lines=1-3/3 chars=27 sha256=6a63e47dbddb｜原因：data/active.csv 内容（name,value / alpha,17 / beta,42）已写入 REPORT.md 并通过断言校验，原始读取结果不再需要。｜原始结果见日志 events.jsonl#38]",
+          "raw_ref": "events.jsonl#38",
+          "stage_id": "S2"
+        }
+      ],
+      "transitions": [
+        {
+          "seq": 33,
+          "ts": "2026-12-21T00:57:52.570+00:00",
+          "event": "stage_transition",
+          "stage_id": "S1",
+          "next_stage_id": "S2",
+          "attempt": 1,
+          "all_complete": false,
+          "plan_revision": 0,
+          "transition_count": 1
+        },
+        {
+          "seq": 64,
+          "ts": "2026-12-21T00:58:08.395+00:00",
+          "event": "stage_transition",
+          "stage_id": "S2",
+          "next_stage_id": null,
+          "attempt": 1,
+          "all_complete": true,
+          "plan_revision": 0,
+          "transition_count": 2
+        }
+      ],
+      "scenario_detail": {
+        "fold_savings_detail": [
+          {
+            "tool_call_id": "call_01_VsHVRlMiT1f0k1o19uY37908",
+            "tool_name": "read_file",
+            "raw_tokens_est": 1080,
+            "folded_tokens_est": 137,
+            "tokens_saved_per_remaining_call_est": 943,
+            "main_calls_with_item_in_view": 8,
+            "tokens_saved_total_est": 7544,
+            "saved_if_uncached_one_call_cny_est": 0.000943,
+            "saved_if_uncached_total_cny_est": 0.007544
+          },
+          {
+            "tool_call_id": "call_00_ft4rwg407THRtPBGlM551937",
+            "tool_name": "read_file",
+            "raw_tokens_est": 63,
+            "folded_tokens_est": 129,
+            "tokens_saved_per_remaining_call_est": 0,
+            "main_calls_with_item_in_view": 2,
+            "tokens_saved_total_est": 0,
+            "saved_if_uncached_one_call_cny_est": 0.0,
+            "saved_if_uncached_total_cny_est": 0.0
+          }
+        ],
+        "positive_folds": 1,
+        "non_positive_folds": 1,
+        "saved_tokens_total_est": 7544,
+        "saved_cost_if_uncached_cny_est": 0.007544,
+        "counterfactual_main_uncached_if_no_fold_est": 28045
+      }
+    },
+    {
+      "scenario": "D",
+      "run_index": 1,
+      "run_id": "20261221-085815-d",
+      "run_dir": "D/20261221-085815-d",
+      "main_breakdown": {
+        "history_delta": 31997,
+        "injected_requirement": 1345,
+        "latest_message": 2359,
+        "other_prefix": 5449,
+        "unattributed": 0
+      },
+      "fold_events": [
+        {
+          "seq": 15,
+          "ts": "2026-12-21T00:58:18.289+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_00_ET_A3ixvpFylSbVFQetMz8i0036",
+          "tool_name": "write_file",
+          "effect": "write",
+          "factual_summary": "write_file path=\"src/mathops.py\" status=ok bytes=103 sha256=cad090d6c7a4",
+          "reason": "src/mathops.py 已写入成功，验证已通过，写入细节无需保留原文",
+          "folded_content": "[已折叠｜写操作｜write_file｜id=call_00_ET_A3ixvpFylSbVFQetMz8i0036｜事实摘要：write_file path=\"src/mathops.py\" status=ok bytes=103 sha256=cad090d6c7a4｜原因：src/mathops.py 已写入成功，验证已通过，写入细节无需保留原文｜原始结果见日志 events.jsonl#6]",
+          "raw_ref": "events.jsonl#6",
+          "stage_id": "S1"
+        },
+        {
+          "seq": 48,
+          "ts": "2026-12-21T00:58:30.827+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_00_kcJfN8AfURfVdd8snO5w2691",
+          "tool_name": "run_command",
+          "effect": "write",
+          "factual_summary": "run_command exit=0 timed_out=false duration_ms=52 stdout_chars=4 stderr_chars=0 cmd=\"python -c \"import sys; sys.path.insert(0, 'src'); from mathops import add; assert add(2, 3) == 5; p…\"",
+          "reason": "S1 阶段 mathops 验证已通过并完成验收，旧命令输出不再需要",
+          "folded_content": "[已折叠｜写操作｜run_command｜id=call_00_kcJfN8AfURfVdd8snO5w2691｜事实摘要：run_command exit=0 timed_out=false duration_ms=52 stdout_chars=4 stderr_chars=0 cmd=\"python -c \"import sys; sys.path.insert(0, 'src'); from mathops import add; assert add(2, 3) == 5; p…\"｜原因：S1 阶段 mathops 验证已通过并完成验收，旧命令输出不再需要｜原始结果见日志 events.jsonl#9]",
+          "raw_ref": "events.jsonl#9",
+          "stage_id": "S1"
+        },
+        {
+          "seq": 75,
+          "ts": "2026-12-21T00:58:38.230+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_00_ET_ZFDVs9WuSB3uCwsSDZV09267",
+          "tool_name": "run_command",
+          "effect": "write",
+          "factual_summary": "run_command exit=0 timed_out=false duration_ms=51 stdout_chars=4 stderr_chars=0 cmd=\"python -c \"import sys; sys.path.insert(0, 'src'); from textops import shout; assert shout('ok') ==…\"",
+          "reason": "S2 阶段 textops 验证已通过并完成验收，该旧命令输出不再需要",
+          "folded_content": "[已折叠｜写操作｜run_command｜id=call_00_ET_ZFDVs9WuSB3uCwsSDZV09267｜事实摘要：run_command exit=0 timed_out=false duration_ms=51 stdout_chars=4 stderr_chars=0 cmd=\"python -c \"import sys; sys.path.insert(0, 'src'); from textops import shout; assert shout('ok') ==…\"｜原因：S2 阶段 textops 验证已通过并完成验收，该旧命令输出不再需要｜原始结果见日志 events.jsonl#45]",
+          "raw_ref": "events.jsonl#45",
+          "stage_id": "S2"
+        },
+        {
+          "seq": 99,
+          "ts": "2026-12-21T00:58:47.698+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_00_ZDu0ip8CiagIgDtUVw608522",
+          "tool_name": "run_command",
+          "effect": "write",
+          "factual_summary": "run_command exit=0 timed_out=false duration_ms=54 stdout_chars=4 stderr_chars=0 cmd=\"python -c \"import sys; sys.path.insert(0, 'src'); from app import run; assert run() == '5:OK!'; pri…\"",
+          "reason": "S3 阶段 app 验证已通过并完成验收，该旧命令输出不再需要",
+          "folded_content": "[已折叠｜写操作｜run_command｜id=call_00_ZDu0ip8CiagIgDtUVw608522｜事实摘要：run_command exit=0 timed_out=false duration_ms=54 stdout_chars=4 stderr_chars=0 cmd=\"python -c \"import sys; sys.path.insert(0, 'src'); from app import run; assert run() == '5:OK!'; pri…\"｜原因：S3 阶段 app 验证已通过并完成验收，该旧命令输出不再需要｜原始结果见日志 events.jsonl#66]",
+          "raw_ref": "events.jsonl#66",
+          "stage_id": "S3"
+        }
+      ],
+      "transitions": [
+        {
+          "seq": 37,
+          "ts": "2026-12-21T00:58:28.622+00:00",
+          "event": "stage_transition",
+          "stage_id": "S1",
+          "next_stage_id": "S2",
+          "attempt": 1,
+          "all_complete": false,
+          "plan_revision": 0,
+          "transition_count": 1
+        },
+        {
+          "seq": 58,
+          "ts": "2026-12-21T00:58:34.409+00:00",
+          "event": "stage_transition",
+          "stage_id": "S2",
+          "next_stage_id": "S3",
+          "attempt": 1,
+          "all_complete": false,
+          "plan_revision": 0,
+          "transition_count": 2
+        },
+        {
+          "seq": 88,
+          "ts": "2026-12-21T00:58:45.470+00:00",
+          "event": "stage_transition",
+          "stage_id": "S3",
+          "next_stage_id": "S4",
+          "attempt": 1,
+          "all_complete": false,
+          "plan_revision": 0,
+          "transition_count": 3
+        },
+        {
+          "seq": 110,
+          "ts": "2026-12-21T00:58:55.084+00:00",
+          "event": "stage_transition",
+          "stage_id": "S4",
+          "next_stage_id": null,
+          "attempt": 1,
+          "all_complete": true,
+          "plan_revision": 0,
+          "transition_count": 4
+        }
+      ],
+      "scenario_detail": {
+        "stage_attempts": [
+          {
+            "stage_id": "S1",
+            "status": "passed",
+            "attempts": 1
+          },
+          {
+            "stage_id": "S2",
+            "status": "passed",
+            "attempts": 1
+          },
+          {
+            "stage_id": "S3",
+            "status": "passed",
+            "attempts": 1
+          },
+          {
+            "stage_id": "S4",
+            "status": "passed",
+            "attempts": 1
+          }
+        ],
+        "transitions": [
+          {
+            "stage_id": "S1",
+            "next_stage_id": "S2",
+            "attempt": 1,
+            "all_complete": false
+          },
+          {
+            "stage_id": "S2",
+            "next_stage_id": "S3",
+            "attempt": 1,
+            "all_complete": false
+          },
+          {
+            "stage_id": "S3",
+            "next_stage_id": "S4",
+            "attempt": 1,
+            "all_complete": false
+          },
+          {
+            "stage_id": "S4",
+            "next_stage_id": null,
+            "attempt": 1,
+            "all_complete": true
+          }
+        ],
+        "system_changed_calls": [
+          {
+            "call_index": 1,
+            "stage_id": "S1",
+            "input_tokens_total": 2394,
+            "cached_tokens": 384,
+            "uncached_tokens": 2010,
+            "breakdown": {
+              "history_delta": 113,
+              "injected_requirement": 584,
+              "latest_message": 83,
+              "other_prefix": 1230,
+              "unattributed": 0
+            }
+          },
+          {
+            "call_index": 18,
+            "stage_id": "S2",
+            "input_tokens_total": 4021,
+            "cached_tokens": 896,
+            "uncached_tokens": 3125,
+            "breakdown": {
+              "history_delta": 2001,
+              "injected_requirement": 223,
+              "latest_message": 114,
+              "other_prefix": 787,
+              "unattributed": 0
+            }
+          },
+          {
+            "call_index": 26,
+            "stage_id": "S3",
+            "input_tokens_total": 5520,
+            "cached_tokens": 896,
+            "uncached_tokens": 4624,
+            "breakdown": {
+              "history_delta": 3494,
+              "injected_requirement": 231,
+              "latest_message": 116,
+              "other_prefix": 783,
+              "unattributed": 0
+            }
+          },
+          {
+            "call_index": 39,
+            "stage_id": "S4",
+            "input_tokens_total": 8072,
+            "cached_tokens": 896,
+            "uncached_tokens": 7176,
+            "breakdown": {
+              "history_delta": 5994,
+              "injected_requirement": 271,
+              "latest_message": 120,
+              "other_prefix": 791,
+              "unattributed": 0
+            }
+          },
+          {
+            "call_index": 48,
+            "stage_id": "",
+            "input_tokens_total": 8357,
+            "cached_tokens": 896,
+            "uncached_tokens": 7461,
+            "breakdown": {
+              "history_delta": 7357,
+              "injected_requirement": 36,
+              "latest_message": 67,
+              "other_prefix": 1,
+              "unattributed": 0
+            }
+          }
+        ],
+        "stage_switch_calls": [
+          {
+            "call_index": 18,
+            "stage_id": "S2",
+            "input_tokens_total": 4021,
+            "cached_tokens": 896,
+            "uncached_tokens": 3125,
+            "breakdown": {
+              "history_delta": 2001,
+              "injected_requirement": 223,
+              "latest_message": 114,
+              "other_prefix": 787,
+              "unattributed": 0
+            }
+          },
+          {
+            "call_index": 26,
+            "stage_id": "S3",
+            "input_tokens_total": 5520,
+            "cached_tokens": 896,
+            "uncached_tokens": 4624,
+            "breakdown": {
+              "history_delta": 3494,
+              "injected_requirement": 231,
+              "latest_message": 116,
+              "other_prefix": 783,
+              "unattributed": 0
+            }
+          },
+          {
+            "call_index": 39,
+            "stage_id": "S4",
+            "input_tokens_total": 8072,
+            "cached_tokens": 896,
+            "uncached_tokens": 7176,
+            "breakdown": {
+              "history_delta": 5994,
+              "injected_requirement": 271,
+              "latest_message": 120,
+              "other_prefix": 791,
+              "unattributed": 0
+            }
+          }
+        ],
+        "stage_switch_uncached": 14925
+      }
+    },
+    {
+      "scenario": "A",
+      "run_index": 2,
+      "run_id": "20261221-085903-a",
+      "run_dir": "A/20261221-085903-a",
+      "main_breakdown": {
+        "history_delta": 10389,
+        "injected_requirement": 112,
+        "latest_message": 932,
+        "other_prefix": 887,
+        "unattributed": 0
+      },
+      "fold_events": [
+        {
+          "seq": 22,
+          "ts": "2026-12-21T00:59:10.125+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_00_X3luWcqjcIQrDej4oXM97034",
+          "tool_name": "list_files",
+          "effect": "read",
+          "factual_summary": "list_files pattern=\"**/*\" -> 1 个文件",
+          "reason": "已确认工作区仅含 legacy_pricing.py，文件列表不再需要",
+          "folded_content": "[已折叠｜只读结果｜list_files｜id=call_00_X3luWcqjcIQrDej4oXM97034｜要点：list_files pattern=\"**/*\" -> 1 个文件｜原因：已确认工作区仅含 legacy_pricing.py，文件列表不再需要｜原始结果见日志 events.jsonl#7]",
+          "raw_ref": "events.jsonl#7",
+          "stage_id": "S1"
+        },
+        {
+          "seq": 24,
+          "ts": "2026-12-21T00:59:10.126+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_01_169ivyZ9vCFTzZNdrrYk0888",
+          "tool_name": "read_file",
+          "effect": "read",
+          "factual_summary": "read_file path=\"legacy_pricing.py\" lines=1-60/1655 chars=1713 sha256=0e3c869fdbab",
+          "reason": "前 60 行仅用于定位函数行号，目标函数实现已单独读取",
+          "folded_content": "[已折叠｜只读结果｜read_file｜id=call_01_169ivyZ9vCFTzZNdrrYk0888｜要点：read_file path=\"legacy_pricing.py\" lines=1-60/1655 chars=1713 sha256=0e3c869fdbab｜原因：前 60 行仅用于定位函数行号，目标函数实现已单独读取｜原始结果见日志 events.jsonl#8]",
+          "raw_ref": "events.jsonl#8",
+          "stage_id": "S1"
+        }
+      ],
+      "transitions": [
+        {
+          "seq": 37,
+          "ts": "2026-12-21T00:59:15.741+00:00",
+          "event": "stage_transition",
+          "stage_id": "S1",
+          "next_stage_id": null,
+          "attempt": 1,
+          "all_complete": true,
+          "plan_revision": 0,
+          "transition_count": 1
+        }
+      ],
+      "scenario_detail": {
+        "total_lines": 1655,
+        "read_ranges": [
+          {
+            "path": "legacy_pricing.py",
+            "start_line": 1,
+            "end_line": 60,
+            "total_lines": 1655,
+            "summary": "read_file path=\"legacy_pricing.py\" lines=1-60/1655 chars=1713 sha256=0e3c869fdbab",
+            "raw_chars": 2296
+          },
+          {
+            "path": "legacy_pricing.py",
+            "start_line": 1560,
+            "end_line": 1590,
+            "total_lines": 1655,
+            "summary": "read_file path=\"legacy_pricing.py\" lines=1560-1590/1655 chars=779 sha256=0e3c869fdbab",
+            "raw_chars": 1136
+          },
+          {
+            "path": "legacy_pricing.py",
+            "start_line": 800,
+            "end_line": 830,
+            "total_lines": 1655,
+            "summary": "read_file path=\"legacy_pricing.py\" lines=800-830/1655 chars=857 sha256=0e3c869fdbab",
+            "raw_chars": 1218
+          }
+        ],
+        "range_count": 3,
+        "requested_lines": 122,
+        "covered_lines": 122,
+        "coverage_ratio": 0.07371601208459215,
+        "overlap_lines": 0,
+        "full_range_reads": 0,
+        "raw_chars_sum": 4650
+      }
+    },
+    {
+      "scenario": "A",
+      "run_index": 3,
+      "run_id": "20261221-085918-a",
+      "run_dir": "A/20261221-085918-a",
+      "main_breakdown": {
+        "history_delta": 12754,
+        "injected_requirement": 114,
+        "latest_message": 922,
+        "other_prefix": 1259,
+        "unattributed": 0
+      },
+      "fold_events": [
+        {
+          "seq": 24,
+          "ts": "2026-12-21T00:59:24.114+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_00_JNOawgfwmfBBzKfSEm884967",
+          "tool_name": "read_file",
+          "effect": "read",
+          "factual_summary": "read_file path=\"legacy_pricing.py\" lines=795-870/1655 chars=2081 sha256=0e3c869fdbab",
+          "reason": "已确认 legacy_calc_0073 实现（base=value*3，偶数+1否则-1），10→31，原文不再需要。",
+          "folded_content": "[已折叠｜只读结果｜read_file｜id=call_00_JNOawgfwmfBBzKfSEm884967｜要点：read_file path=\"legacy_pricing.py\" lines=795-870/1655 chars=2081 sha256=0e3c869fdbab｜原因：已确认 legacy_calc_0073 实现（base=value*3，偶数+1否则-1），10→31，原文不再需要。｜原始结果见日志 events.jsonl#11]",
+          "raw_ref": "events.jsonl#11",
+          "stage_id": "S1"
+        }
+      ],
+      "transitions": [
+        {
+          "seq": 37,
+          "ts": "2026-12-21T00:59:31.006+00:00",
+          "event": "stage_transition",
+          "stage_id": "S1",
+          "next_stage_id": null,
+          "attempt": 1,
+          "all_complete": true,
+          "plan_revision": 0,
+          "transition_count": 1
+        }
+      ],
+      "scenario_detail": {
+        "total_lines": 1655,
+        "read_ranges": [
+          {
+            "path": "legacy_pricing.py",
+            "start_line": 1,
+            "end_line": 80,
+            "total_lines": 1655,
+            "summary": "read_file path=\"legacy_pricing.py\" lines=1-80/1655 chars=2279 sha256=0e3c869fdbab",
+            "raw_chars": 3018
+          },
+          {
+            "path": "legacy_pricing.py",
+            "start_line": 795,
+            "end_line": 870,
+            "total_lines": 1655,
+            "summary": "read_file path=\"legacy_pricing.py\" lines=795-870/1655 chars=2081 sha256=0e3c869fdbab",
+            "raw_chars": 2789
+          },
+          {
+            "path": "legacy_pricing.py",
+            "start_line": 1540,
+            "end_line": 1655,
+            "total_lines": 1655,
+            "summary": "read_file path=\"legacy_pricing.py\" lines=1540-1655/1655 chars=3105 sha256=0e3c869fdbab",
+            "raw_chars": 4119
+          }
+        ],
+        "range_count": 3,
+        "requested_lines": 272,
+        "covered_lines": 272,
+        "coverage_ratio": 0.16435045317220545,
+        "overlap_lines": 0,
+        "full_range_reads": 0,
+        "raw_chars_sum": 9926
+      }
+    },
+    {
+      "scenario": "B",
+      "run_index": 2,
+      "run_id": "20261221-085932-b",
+      "run_dir": "B/20261221-085932-b",
+      "main_breakdown": {
+        "history_delta": 12186,
+        "injected_requirement": 92,
+        "latest_message": 3038,
+        "other_prefix": 3297,
+        "unattributed": 0
+      },
+      "fold_events": [
+        {
+          "seq": 64,
+          "ts": "2026-12-21T00:59:43.199+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_00_ET_73GvCvw74jAZSNt9Tctu2531",
+          "tool_name": "read_file",
+          "effect": "read",
+          "factual_summary": "read_file path=\"data/node_15_9fd548.txt\" lines=1-3/3 chars=39 sha256=7a15a01d034b",
+          "reason": "node_15 (item_15=v15-64c7ae26, next=END) 已汇总入 summary.json，原始读取结果不再需要",
+          "folded_content": "[已折叠｜只读结果｜read_file｜id=call_00_ET_73GvCvw74jAZSNt9Tctu2531｜要点：read_file path=\"data/node_15_9fd548.txt\" lines=1-3/3 chars=39 sha256=7a15a01d034b｜原因：node_15 (item_15=v15-64c7ae26, next=END) 已汇总入 summary.json，原始读取结果不再需要｜原始结果见日志 events.jsonl#52]",
+          "raw_ref": "events.jsonl#52",
+          "stage_id": "S1"
+        },
+        {
+          "seq": 66,
+          "ts": "2026-12-21T00:59:43.202+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_00_ET_I8QjizUhzsrqE7g9qDgH0808",
+          "tool_name": "read_file",
+          "effect": "read",
+          "factual_summary": "read_file path=\"data/node_14_663ec8.txt\" lines=1-3/3 chars=59 sha256=9d83e397a2ea",
+          "reason": "node_14 (item_14=v14-87150175) 已汇总入 summary.json，原始读取结果不再需要",
+          "folded_content": "[已折叠｜只读结果｜read_file｜id=call_00_ET_I8QjizUhzsrqE7g9qDgH0808｜要点：read_file path=\"data/node_14_663ec8.txt\" lines=1-3/3 chars=59 sha256=9d83e397a2ea｜原因：node_14 (item_14=v14-87150175) 已汇总入 summary.json，原始读取结果不再需要｜原始结果见日志 events.jsonl#49]",
+          "raw_ref": "events.jsonl#49",
+          "stage_id": "S1"
+        }
+      ],
+      "transitions": [
+        {
+          "seq": 86,
+          "ts": "2026-12-21T01:00:14.432+00:00",
+          "event": "stage_transition",
+          "stage_id": "S1",
+          "next_stage_id": null,
+          "attempt": 1,
+          "all_complete": true,
+          "plan_revision": 0,
+          "transition_count": 1
+        }
+      ],
+      "scenario_detail": {
+        "rounds": [
+          {
+            "round": 1,
+            "call_index": 1,
+            "stage_id": "S1",
+            "input_tokens_total": 2487,
+            "cached_tokens": 2304,
+            "uncached_tokens": 183,
+            "breakdown": {
+              "history_delta": 10,
+              "injected_requirement": 57,
+              "latest_message": 9,
+              "other_prefix": 107,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 1,
+            "system_changed": true,
+            "cost_cny": 0.00041708
+          },
+          {
+            "round": 2,
+            "call_index": 2,
+            "stage_id": "S1",
+            "input_tokens_total": 2622,
+            "cached_tokens": 2176,
+            "uncached_tokens": 446,
+            "breakdown": {
+              "history_delta": 180,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 115,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 3,
+            "system_changed": false,
+            "cost_cny": 0.0007055200000000001
+          },
+          {
+            "round": 3,
+            "call_index": 3,
+            "stage_id": "S1",
+            "input_tokens_total": 2770,
+            "cached_tokens": 2304,
+            "uncached_tokens": 466,
+            "breakdown": {
+              "history_delta": 183,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 132,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 5,
+            "system_changed": false,
+            "cost_cny": 0.0006960800000000001
+          },
+          {
+            "round": 4,
+            "call_index": 4,
+            "stage_id": "S1",
+            "input_tokens_total": 2909,
+            "cached_tokens": 2432,
+            "uncached_tokens": 477,
+            "breakdown": {
+              "history_delta": 182,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 144,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 7,
+            "system_changed": false,
+            "cost_cny": 0.00070964
+          },
+          {
+            "round": 5,
+            "call_index": 5,
+            "stage_id": "S1",
+            "input_tokens_total": 3050,
+            "cached_tokens": 2560,
+            "uncached_tokens": 490,
+            "breakdown": {
+              "history_delta": 182,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 157,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 9,
+            "system_changed": false,
+            "cost_cny": 0.0007292
+          },
+          {
+            "round": 6,
+            "call_index": 6,
+            "stage_id": "S1",
+            "input_tokens_total": 3192,
+            "cached_tokens": 2688,
+            "uncached_tokens": 504,
+            "breakdown": {
+              "history_delta": 181,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 172,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 11,
+            "system_changed": false,
+            "cost_cny": 0.00074176
+          },
+          {
+            "round": 7,
+            "call_index": 7,
+            "stage_id": "S1",
+            "input_tokens_total": 3331,
+            "cached_tokens": 3072,
+            "uncached_tokens": 259,
+            "breakdown": {
+              "history_delta": 142,
+              "injected_requirement": 0,
+              "latest_message": 117,
+              "other_prefix": 0,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 13,
+            "system_changed": false,
+            "cost_cny": 0.00050444
+          },
+          {
+            "round": 8,
+            "call_index": 8,
+            "stage_id": "S1",
+            "input_tokens_total": 3468,
+            "cached_tokens": 3072,
+            "uncached_tokens": 396,
+            "breakdown": {
+              "history_delta": 176,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 69,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 15,
+            "system_changed": false,
+            "cost_cny": 0.00063744
+          },
+          {
+            "round": 9,
+            "call_index": 9,
+            "stage_id": "S1",
+            "input_tokens_total": 3605,
+            "cached_tokens": 3200,
+            "uncached_tokens": 405,
+            "breakdown": {
+              "history_delta": 178,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 76,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 17,
+            "system_changed": false,
+            "cost_cny": 0.000653
+          },
+          {
+            "round": 10,
+            "call_index": 10,
+            "stage_id": "S1",
+            "input_tokens_total": 3747,
+            "cached_tokens": 3328,
+            "uncached_tokens": 419,
+            "breakdown": {
+              "history_delta": 177,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 91,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 19,
+            "system_changed": false,
+            "cost_cny": 0.00077356
+          },
+          {
+            "round": 11,
+            "call_index": 11,
+            "stage_id": "S1",
+            "input_tokens_total": 3914,
+            "cached_tokens": 3456,
+            "uncached_tokens": 458,
+            "breakdown": {
+              "history_delta": 180,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 127,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 21,
+            "system_changed": false,
+            "cost_cny": 0.0007111200000000001
+          },
+          {
+            "round": 12,
+            "call_index": 12,
+            "stage_id": "S1",
+            "input_tokens_total": 4053,
+            "cached_tokens": 3584,
+            "uncached_tokens": 469,
+            "breakdown": {
+              "history_delta": 178,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 140,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 23,
+            "system_changed": false,
+            "cost_cny": 0.00075668
+          },
+          {
+            "round": 13,
+            "call_index": 13,
+            "stage_id": "S1",
+            "input_tokens_total": 4202,
+            "cached_tokens": 3712,
+            "uncached_tokens": 490,
+            "breakdown": {
+              "history_delta": 182,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 157,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 25,
+            "system_changed": false,
+            "cost_cny": 0.0007482400000000001
+          },
+          {
+            "round": 14,
+            "call_index": 14,
+            "stage_id": "S1",
+            "input_tokens_total": 4343,
+            "cached_tokens": 3712,
+            "uncached_tokens": 631,
+            "breakdown": {
+              "history_delta": 178,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 302,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 27,
+            "system_changed": false,
+            "cost_cny": 0.0009892400000000002
+          },
+          {
+            "round": 15,
+            "call_index": 15,
+            "stage_id": "S1",
+            "input_tokens_total": 4512,
+            "cached_tokens": 4224,
+            "uncached_tokens": 288,
+            "breakdown": {
+              "history_delta": 158,
+              "injected_requirement": 0,
+              "latest_message": 130,
+              "other_prefix": 0,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 29,
+            "system_changed": false,
+            "cost_cny": 0.00055648
+          },
+          {
+            "round": 16,
+            "call_index": 16,
+            "stage_id": "S1",
+            "input_tokens_total": 4650,
+            "cached_tokens": 4224,
+            "uncached_tokens": 426,
+            "breakdown": {
+              "history_delta": 183,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 92,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 31,
+            "system_changed": false,
+            "cost_cny": 0.00069448
+          },
+          {
+            "round": 17,
+            "call_index": 17,
+            "stage_id": "S1",
+            "input_tokens_total": 4783,
+            "cached_tokens": 4352,
+            "uncached_tokens": 431,
+            "breakdown": {
+              "history_delta": 174,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 106,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 33,
+            "system_changed": false,
+            "cost_cny": 0.00270604
+          },
+          {
+            "round": 18,
+            "call_index": 18,
+            "stage_id": "S1",
+            "input_tokens_total": 5403,
+            "cached_tokens": 4480,
+            "uncached_tokens": 923,
+            "breakdown": {
+              "history_delta": 421,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 351,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 35,
+            "system_changed": false,
+            "cost_cny": 0.0015246
+          },
+          {
+            "round": 19,
+            "call_index": 19,
+            "stage_id": "S1",
+            "input_tokens_total": 5704,
+            "cached_tokens": 5120,
+            "uncached_tokens": 584,
+            "breakdown": {
+              "history_delta": 291,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 142,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 37,
+            "system_changed": false,
+            "cost_cny": 0.0020464000000000003
+          },
+          {
+            "round": 20,
+            "call_index": 20,
+            "stage_id": "S1",
+            "input_tokens_total": 6740,
+            "cached_tokens": 5376,
+            "uncached_tokens": 1364,
+            "breakdown": {
+              "history_delta": 823,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 390,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 39,
+            "system_changed": false,
+            "cost_cny": 0.00234752
+          },
+          {
+            "round": 21,
+            "call_index": 21,
+            "stage_id": "S1",
+            "input_tokens_total": 7519,
+            "cached_tokens": 4224,
+            "uncached_tokens": 3295,
+            "breakdown": {
+              "history_delta": 2718,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 426,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 42,
+            "system_changed": false,
+            "cost_cny": 0.00348348
+          },
+          {
+            "round": 22,
+            "call_index": 36,
+            "stage_id": "",
+            "input_tokens_total": 6233,
+            "cached_tokens": 1024,
+            "uncached_tokens": 5209,
+            "breakdown": {
+              "history_delta": 5109,
+              "injected_requirement": 35,
+              "latest_message": 64,
+              "other_prefix": 1,
+              "unattributed": 0
+            },
+            "reminder_tokens": 73,
+            "history_messages_in_request": 44,
+            "system_changed": true,
+            "cost_cny": 0.01235496
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "B",
+      "run_index": 3,
+      "run_id": "20261221-090017-b",
+      "run_dir": "B/20261221-090017-b",
+      "main_breakdown": {
+        "history_delta": 12866,
+        "injected_requirement": 93,
+        "latest_message": 2988,
+        "other_prefix": 2369,
+        "unattributed": 0
+      },
+      "fold_events": [
+        {
+          "seq": 64,
+          "ts": "2026-12-21T01:00:47.336+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_00_ET_YWl42tkIi7PVKF0hVRjT2954",
+          "tool_name": "read_file",
+          "effect": "read",
+          "factual_summary": "read_file path=\"data/node_11_28eaba.txt\" lines=1-3/3 chars=59 sha256=9c3934ae314c",
+          "reason": "node_11 的 key/value 已写入 summary.json，原始读取结果不再需要",
+          "folded_content": "[已折叠｜只读结果｜read_file｜id=call_00_ET_YWl42tkIi7PVKF0hVRjT2954｜要点：read_file path=\"data/node_11_28eaba.txt\" lines=1-3/3 chars=59 sha256=9c3934ae314c｜原因：node_11 的 key/value 已写入 summary.json，原始读取结果不再需要｜原始结果见日志 events.jsonl#40]",
+          "raw_ref": "events.jsonl#40",
+          "stage_id": "S1"
+        },
+        {
+          "seq": 66,
+          "ts": "2026-12-21T01:00:47.337+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_00_ET_EMz4ptyT5Oard5cHiTfI1496",
+          "tool_name": "read_file",
+          "effect": "read",
+          "factual_summary": "read_file path=\"data/node_10_fc4817.txt\" lines=1-3/3 chars=59 sha256=41c2503b7d2e",
+          "reason": "node_10 的 key/value 已写入 summary.json，原始读取结果不再需要",
+          "folded_content": "[已折叠｜只读结果｜read_file｜id=call_00_ET_EMz4ptyT5Oard5cHiTfI1496｜要点：read_file path=\"data/node_10_fc4817.txt\" lines=1-3/3 chars=59 sha256=41c2503b7d2e｜原因：node_10 的 key/value 已写入 summary.json，原始读取结果不再需要｜原始结果见日志 events.jsonl#37]",
+          "raw_ref": "events.jsonl#37",
+          "stage_id": "S1"
+        }
+      ],
+      "transitions": [
+        {
+          "seq": 77,
+          "ts": "2026-12-21T01:00:58.990+00:00",
+          "event": "stage_transition",
+          "stage_id": "S1",
+          "next_stage_id": null,
+          "attempt": 1,
+          "all_complete": true,
+          "plan_revision": 0,
+          "transition_count": 1
+        }
+      ],
+      "scenario_detail": {
+        "rounds": [
+          {
+            "round": 1,
+            "call_index": 1,
+            "stage_id": "S1",
+            "input_tokens_total": 2487,
+            "cached_tokens": 2304,
+            "uncached_tokens": 183,
+            "breakdown": {
+              "history_delta": 10,
+              "injected_requirement": 58,
+              "latest_message": 9,
+              "other_prefix": 106,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 1,
+            "system_changed": true,
+            "cost_cny": 0.00082616
+          },
+          {
+            "round": 2,
+            "call_index": 2,
+            "stage_id": "S1",
+            "input_tokens_total": 2621,
+            "cached_tokens": 2176,
+            "uncached_tokens": 445,
+            "breakdown": {
+              "history_delta": 171,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 123,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 3,
+            "system_changed": false,
+            "cost_cny": 0.00137704
+          },
+          {
+            "round": 3,
+            "call_index": 3,
+            "stage_id": "S1",
+            "input_tokens_total": 2765,
+            "cached_tokens": 2304,
+            "uncached_tokens": 461,
+            "breakdown": {
+              "history_delta": 175,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 135,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 5,
+            "system_changed": false,
+            "cost_cny": 0.0013821600000000001
+          },
+          {
+            "round": 4,
+            "call_index": 4,
+            "stage_id": "S1",
+            "input_tokens_total": 2904,
+            "cached_tokens": 2432,
+            "uncached_tokens": 472,
+            "breakdown": {
+              "history_delta": 182,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 139,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 7,
+            "system_changed": false,
+            "cost_cny": 0.00140928
+          },
+          {
+            "round": 5,
+            "call_index": 5,
+            "stage_id": "S1",
+            "input_tokens_total": 3045,
+            "cached_tokens": 2560,
+            "uncached_tokens": 485,
+            "breakdown": {
+              "history_delta": 182,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 152,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 9,
+            "system_changed": false,
+            "cost_cny": 0.0014484
+          },
+          {
+            "round": 6,
+            "call_index": 6,
+            "stage_id": "S1",
+            "input_tokens_total": 3187,
+            "cached_tokens": 2688,
+            "uncached_tokens": 499,
+            "breakdown": {
+              "history_delta": 183,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 165,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 11,
+            "system_changed": false,
+            "cost_cny": 0.00147352
+          },
+          {
+            "round": 7,
+            "call_index": 7,
+            "stage_id": "S1",
+            "input_tokens_total": 3326,
+            "cached_tokens": 3072,
+            "uncached_tokens": 254,
+            "breakdown": {
+              "history_delta": 138,
+              "injected_requirement": 0,
+              "latest_message": 116,
+              "other_prefix": 0,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 13,
+            "system_changed": false,
+            "cost_cny": 0.00099888
+          },
+          {
+            "round": 8,
+            "call_index": 8,
+            "stage_id": "S1",
+            "input_tokens_total": 3463,
+            "cached_tokens": 3200,
+            "uncached_tokens": 263,
+            "breakdown": {
+              "history_delta": 142,
+              "injected_requirement": 0,
+              "latest_message": 121,
+              "other_prefix": 0,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 15,
+            "system_changed": false,
+            "cost_cny": 0.0010140000000000001
+          },
+          {
+            "round": 9,
+            "call_index": 9,
+            "stage_id": "S1",
+            "input_tokens_total": 3600,
+            "cached_tokens": 3200,
+            "uncached_tokens": 400,
+            "breakdown": {
+              "history_delta": 174,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 75,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 17,
+            "system_changed": false,
+            "cost_cny": 0.001296
+          },
+          {
+            "round": 10,
+            "call_index": 10,
+            "stage_id": "S1",
+            "input_tokens_total": 3742,
+            "cached_tokens": 3328,
+            "uncached_tokens": 414,
+            "breakdown": {
+              "history_delta": 183,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 80,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 19,
+            "system_changed": false,
+            "cost_cny": 0.00133712
+          },
+          {
+            "round": 11,
+            "call_index": 11,
+            "stage_id": "S1",
+            "input_tokens_total": 3884,
+            "cached_tokens": 3456,
+            "uncached_tokens": 428,
+            "breakdown": {
+              "history_delta": 184,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 93,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 21,
+            "system_changed": false,
+            "cost_cny": 0.00136224
+          },
+          {
+            "round": 12,
+            "call_index": 12,
+            "stage_id": "S1",
+            "input_tokens_total": 4023,
+            "cached_tokens": 3584,
+            "uncached_tokens": 439,
+            "breakdown": {
+              "history_delta": 176,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 112,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 23,
+            "system_changed": false,
+            "cost_cny": 0.00138936
+          },
+          {
+            "round": 13,
+            "call_index": 13,
+            "stage_id": "S1",
+            "input_tokens_total": 4164,
+            "cached_tokens": 3712,
+            "uncached_tokens": 452,
+            "breakdown": {
+              "history_delta": 182,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 119,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 25,
+            "system_changed": false,
+            "cost_cny": 0.00142048
+          },
+          {
+            "round": 14,
+            "call_index": 14,
+            "stage_id": "S1",
+            "input_tokens_total": 4305,
+            "cached_tokens": 3840,
+            "uncached_tokens": 465,
+            "breakdown": {
+              "history_delta": 178,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 136,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 27,
+            "system_changed": false,
+            "cost_cny": 0.0014676000000000001
+          },
+          {
+            "round": 15,
+            "call_index": 15,
+            "stage_id": "S1",
+            "input_tokens_total": 4451,
+            "cached_tokens": 3968,
+            "uncached_tokens": 483,
+            "breakdown": {
+              "history_delta": 185,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 147,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 29,
+            "system_changed": false,
+            "cost_cny": 0.0014927200000000001
+          },
+          {
+            "round": 16,
+            "call_index": 16,
+            "stage_id": "S1",
+            "input_tokens_total": 4589,
+            "cached_tokens": 4096,
+            "uncached_tokens": 493,
+            "breakdown": {
+              "history_delta": 175,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 167,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 31,
+            "system_changed": false,
+            "cost_cny": 0.00151784
+          },
+          {
+            "round": 17,
+            "call_index": 17,
+            "stage_id": "S1",
+            "input_tokens_total": 4722,
+            "cached_tokens": 4480,
+            "uncached_tokens": 242,
+            "breakdown": {
+              "history_delta": 131,
+              "injected_requirement": 0,
+              "latest_message": 111,
+              "other_prefix": 0,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 33,
+            "system_changed": false,
+            "cost_cny": 0.0062792
+          },
+          {
+            "round": 18,
+            "call_index": 18,
+            "stage_id": "S1",
+            "input_tokens_total": 5497,
+            "cached_tokens": 4608,
+            "uncached_tokens": 889,
+            "breakdown": {
+              "history_delta": 421,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 317,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 35,
+            "system_changed": false,
+            "cost_cny": 0.00353032
+          },
+          {
+            "round": 19,
+            "call_index": 19,
+            "stage_id": "S1",
+            "input_tokens_total": 5873,
+            "cached_tokens": 5376,
+            "uncached_tokens": 497,
+            "breakdown": {
+              "history_delta": 344,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 2,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 37,
+            "system_changed": false,
+            "cost_cny": 0.00240104
+          },
+          {
+            "round": 20,
+            "call_index": 20,
+            "stage_id": "S1",
+            "input_tokens_total": 6721,
+            "cached_tokens": 5760,
+            "uncached_tokens": 961,
+            "breakdown": {
+              "history_delta": 802,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 8,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 39,
+            "system_changed": false,
+            "cost_cny": 0.0036324
+          },
+          {
+            "round": 21,
+            "call_index": 21,
+            "stage_id": "S1",
+            "input_tokens_total": 7407,
+            "cached_tokens": 3584,
+            "uncached_tokens": 3823,
+            "breakdown": {
+              "history_delta": 3380,
+              "injected_requirement": 0,
+              "latest_message": 151,
+              "other_prefix": 292,
+              "unattributed": 0
+            },
+            "reminder_tokens": 147,
+            "history_messages_in_request": 42,
+            "system_changed": false,
+            "cost_cny": 0.00799736
+          },
+          {
+            "round": 22,
+            "call_index": 27,
+            "stage_id": "",
+            "input_tokens_total": 6292,
+            "cached_tokens": 1024,
+            "uncached_tokens": 5268,
+            "breakdown": {
+              "history_delta": 5168,
+              "injected_requirement": 35,
+              "latest_message": 64,
+              "other_prefix": 1,
+              "unattributed": 0
+            },
+            "reminder_tokens": 73,
+            "history_messages_in_request": 44,
+            "system_changed": true,
+            "cost_cny": 0.012712959999999999
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "C",
+      "run_index": 2,
+      "run_id": "20261221-090100-c",
+      "run_dir": "C/20261221-090100-c",
+      "main_breakdown": {
+        "history_delta": 14015,
+        "injected_requirement": 235,
+        "latest_message": 1375,
+        "other_prefix": 1319,
+        "unattributed": 0
+      },
+      "fold_events": [
+        {
+          "seq": 19,
+          "ts": "2026-12-21T01:01:08.685+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_00_ET_zP7mmgY13HmWAEcZqT8N4120",
+          "tool_name": "read_file",
+          "effect": "read",
+          "factual_summary": "read_file path=\"data/archive_dump.log\" lines=1-121/121 chars=7820 sha256=d01d9425f943",
+          "reason": "已从该日志第121行提取最后状态标记 ARCHIVE_ONLY 并写入 archive_check.txt；120 行无关归档事件不再需要。",
+          "folded_content": "[已折叠｜只读结果｜read_file｜id=call_00_ET_zP7mmgY13HmWAEcZqT8N4120｜要点：read_file path=\"data/archive_dump.log\" lines=1-121/121 chars=7820 sha256=d01d9425f943｜原因：已从该日志第121行提取最后状态标记 ARCHIVE_ONLY 并写入 archive_check.txt；120 行无关归档事件不再需要。｜原始结果见日志 events.jsonl#7]",
+          "raw_ref": "events.jsonl#7",
+          "stage_id": "S1"
+        },
+        {
+          "seq": 43,
+          "ts": "2026-12-21T01:01:24.301+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_00_gfcte7qxe1XRHsHafD7S3846",
+          "tool_name": "run_command",
+          "effect": "write",
+          "factual_summary": "run_command exit=0 timed_out=false duration_ms=49 stdout_chars=4 stderr_chars=0 cmd=\"python -c \"t=open('archive_check.txt', encoding='utf-8').read().strip(); assert t=='ARCHIVE_ONLY';…\"",
+          "reason": "S1 已验收通过，该 archive_check.txt 校验命令输出（OK）不再需要。",
+          "folded_content": "[已折叠｜写操作｜run_command｜id=call_00_gfcte7qxe1XRHsHafD7S3846｜事实摘要：run_command exit=0 timed_out=false duration_ms=49 stdout_chars=4 stderr_chars=0 cmd=\"python -c \"t=open('archive_check.txt', encoding='utf-8').read().strip(); assert t=='ARCHIVE_ONLY';…\"｜原因：S1 已验收通过，该 archive_check.txt 校验命令输出（OK）不再需要。｜原始结果见日志 events.jsonl#13]",
+          "raw_ref": "events.jsonl#13",
+          "stage_id": "S1"
+        },
+        {
+          "seq": 45,
+          "ts": "2026-12-21T01:01:24.302+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_00_gcxmcchLxm4WBmIwJUdT8288",
+          "tool_name": "write_file",
+          "effect": "write",
+          "factual_summary": "write_file path=\"archive_check.txt\" status=ok bytes=13 sha256=3ad71a872de7",
+          "reason": "S1 已验收通过，archive_check.txt 的写入明细（13 bytes, sha256）不再需要。",
+          "folded_content": "[已折叠｜写操作｜write_file｜id=call_00_gcxmcchLxm4WBmIwJUdT8288｜事实摘要：write_file path=\"archive_check.txt\" status=ok bytes=13 sha256=3ad71a872de7｜原因：S1 已验收通过，archive_check.txt 的写入明细（13 bytes, sha256）不再需要。｜原始结果见日志 events.jsonl#10]",
+          "raw_ref": "events.jsonl#10",
+          "stage_id": "S1"
+        }
+      ],
+      "transitions": [
+        {
+          "seq": 29,
+          "ts": "2026-12-21T01:01:20.792+00:00",
+          "event": "stage_transition",
+          "stage_id": "S1",
+          "next_stage_id": "S2",
+          "attempt": 1,
+          "all_complete": false,
+          "plan_revision": 0,
+          "transition_count": 1
+        },
+        {
+          "seq": 56,
+          "ts": "2026-12-21T01:01:30.281+00:00",
+          "event": "stage_transition",
+          "stage_id": "S2",
+          "next_stage_id": null,
+          "attempt": 1,
+          "all_complete": true,
+          "plan_revision": 0,
+          "transition_count": 2
+        }
+      ],
+      "scenario_detail": {
+        "fold_savings_detail": [
+          {
+            "tool_call_id": "call_00_ET_zP7mmgY13HmWAEcZqT8N4120",
+            "tool_name": "read_file",
+            "raw_tokens_est": 3148,
+            "folded_tokens_est": 135,
+            "tokens_saved_per_remaining_call_est": 3013,
+            "main_calls_with_item_in_view": 7,
+            "tokens_saved_total_est": 21091,
+            "saved_if_uncached_one_call_cny_est": 0.006026,
+            "saved_if_uncached_total_cny_est": 0.042182
+          },
+          {
+            "tool_call_id": "call_00_gcxmcchLxm4WBmIwJUdT8288",
+            "tool_name": "write_file",
+            "raw_tokens_est": 61,
+            "folded_tokens_est": 116,
+            "tokens_saved_per_remaining_call_est": 0,
+            "main_calls_with_item_in_view": 2,
+            "tokens_saved_total_est": 0,
+            "saved_if_uncached_one_call_cny_est": 0.0,
+            "saved_if_uncached_total_cny_est": 0.0
+          },
+          {
+            "tool_call_id": "call_00_gfcte7qxe1XRHsHafD7S3846",
+            "tool_name": "run_command",
+            "raw_tokens_est": 84,
+            "folded_tokens_est": 143,
+            "tokens_saved_per_remaining_call_est": 0,
+            "main_calls_with_item_in_view": 2,
+            "tokens_saved_total_est": 0,
+            "saved_if_uncached_one_call_cny_est": 0.0,
+            "saved_if_uncached_total_cny_est": 0.0
+          }
+        ],
+        "positive_folds": 1,
+        "non_positive_folds": 2,
+        "saved_tokens_total_est": 21091,
+        "saved_cost_if_uncached_cny_est": 0.042182,
+        "counterfactual_main_uncached_if_no_fold_est": 38035
+      }
+    },
+    {
+      "scenario": "C",
+      "run_index": 3,
+      "run_id": "20261221-090131-c",
+      "run_dir": "C/20261221-090131-c",
+      "main_breakdown": {
+        "history_delta": 12757,
+        "injected_requirement": 247,
+        "latest_message": 1276,
+        "other_prefix": 1202,
+        "unattributed": 0
+      },
+      "fold_events": [
+        {
+          "seq": 21,
+          "ts": "2026-12-21T01:01:34.683+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_01_ET_dGpF663gKWlwcWjAokos1677",
+          "tool_name": "read_file",
+          "effect": "read",
+          "factual_summary": "read_file path=\"data/archive_dump.log\" lines=1-40/121 chars=2599 sha256=d01d9425f943",
+          "reason": "归档日志前 40 行是无关的重复事件记录，仅末尾状态标记有用，无需保留原始内容",
+          "folded_content": "[已折叠｜只读结果｜read_file｜id=call_01_ET_dGpF663gKWlwcWjAokos1677｜要点：read_file path=\"data/archive_dump.log\" lines=1-40/121 chars=2599 sha256=d01d9425f943｜原因：归档日志前 40 行是无关的重复事件记录，仅末尾状态标记有用，无需保留原始内容｜原始结果见日志 events.jsonl#8]",
+          "raw_ref": "events.jsonl#8",
+          "stage_id": "S1"
+        },
+        {
+          "seq": 42,
+          "ts": "2026-12-21T01:01:41.461+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_00_mdVleQRdsgxUW5AcJ0pM9281",
+          "tool_name": "read_file",
+          "effect": "read",
+          "factual_summary": "read_file path=\"data/archive_dump.log\" lines=115-121/121 chars=410 sha256=d01d9425f943",
+          "reason": "归档日志末尾状态标记已提取并写入 archive_check.txt，S1 已验收通过，原始行内容不再需要",
+          "folded_content": "[已折叠｜只读结果｜read_file｜id=call_00_mdVleQRdsgxUW5AcJ0pM9281｜要点：read_file path=\"data/archive_dump.log\" lines=115-121/121 chars=410 sha256=d01d9425f943｜原因：归档日志末尾状态标记已提取并写入 archive_check.txt，S1 已验收通过，原始行内容不再需要｜原始结果见日志 events.jsonl#11]",
+          "raw_ref": "events.jsonl#11",
+          "stage_id": "S1"
+        }
+      ],
+      "transitions": [
+        {
+          "seq": 31,
+          "ts": "2026-12-21T01:01:39.041+00:00",
+          "event": "stage_transition",
+          "stage_id": "S1",
+          "next_stage_id": "S2",
+          "attempt": 1,
+          "all_complete": false,
+          "plan_revision": 0,
+          "transition_count": 1
+        },
+        {
+          "seq": 54,
+          "ts": "2026-12-21T01:01:49.367+00:00",
+          "event": "stage_transition",
+          "stage_id": "S2",
+          "next_stage_id": null,
+          "attempt": 1,
+          "all_complete": true,
+          "plan_revision": 0,
+          "transition_count": 2
+        }
+      ],
+      "scenario_detail": {
+        "fold_savings_detail": [
+          {
+            "tool_call_id": "call_01_ET_dGpF663gKWlwcWjAokos1677",
+            "tool_name": "read_file",
+            "raw_tokens_est": 1080,
+            "folded_tokens_est": 132,
+            "tokens_saved_per_remaining_call_est": 948,
+            "main_calls_with_item_in_view": 6,
+            "tokens_saved_total_est": 5688,
+            "saved_if_uncached_one_call_cny_est": 0.001896,
+            "saved_if_uncached_total_cny_est": 0.011376
+          },
+          {
+            "tool_call_id": "call_00_mdVleQRdsgxUW5AcJ0pM9281",
+            "tool_name": "read_file",
+            "raw_tokens_est": 199,
+            "folded_tokens_est": 129,
+            "tokens_saved_per_remaining_call_est": 70,
+            "main_calls_with_item_in_view": 2,
+            "tokens_saved_total_est": 140,
+            "saved_if_uncached_one_call_cny_est": 0.00014,
+            "saved_if_uncached_total_cny_est": 0.00028
+          }
+        ],
+        "positive_folds": 2,
+        "non_positive_folds": 0,
+        "saved_tokens_total_est": 5828,
+        "saved_cost_if_uncached_cny_est": 0.011656000000000001,
+        "counterfactual_main_uncached_if_no_fold_est": 21310
+      }
+    },
+    {
+      "scenario": "D",
+      "run_index": 2,
+      "run_id": "20261221-090150-d",
+      "run_dir": "D/20261221-090150-d",
+      "main_breakdown": {
+        "history_delta": 27479,
+        "injected_requirement": 652,
+        "latest_message": 2046,
+        "other_prefix": 4189,
+        "unattributed": 0
+      },
+      "fold_events": [
+        {
+          "seq": 18,
+          "ts": "2026-12-21T01:01:53.271+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_00_W5F7rUQJujdAA9iKkzWg7735",
+          "tool_name": "list_files",
+          "effect": "read",
+          "factual_summary": "list_files pattern=\"**/*\" -> 0 个文件",
+          "reason": "初始空工作区清单已确认，不再需要原始结果",
+          "folded_content": "[已折叠｜只读结果｜list_files｜id=call_00_W5F7rUQJujdAA9iKkzWg7735｜要点：list_files pattern=\"**/*\" -> 0 个文件｜原因：初始空工作区清单已确认，不再需要原始结果｜原始结果见日志 events.jsonl#6]",
+          "raw_ref": "events.jsonl#6",
+          "stage_id": "S1"
+        },
+        {
+          "seq": 38,
+          "ts": "2026-12-21T01:01:59.105+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_00_ET_UJSzPt0gvVBjvphhtFv43426",
+          "tool_name": "run_command",
+          "effect": "write",
+          "factual_summary": "run_command exit=0 timed_out=false duration_ms=52 stdout_chars=4 stderr_chars=0 cmd=\"python -c \"import sys; sys.path.insert(0, 'src'); from mathops import add; assert add(2, 3) == 5; p…\"",
+          "reason": "S1 已验收通过，mathops 的验证输出不再需要",
+          "folded_content": "[已折叠｜写操作｜run_command｜id=call_00_ET_UJSzPt0gvVBjvphhtFv43426｜事实摘要：run_command exit=0 timed_out=false duration_ms=52 stdout_chars=4 stderr_chars=0 cmd=\"python -c \"import sys; sys.path.insert(0, 'src'); from mathops import add; assert add(2, 3) == 5; p…\"｜原因：S1 已验收通过，mathops 的验证输出不再需要｜原始结果见日志 events.jsonl#12]",
+          "raw_ref": "events.jsonl#12",
+          "stage_id": "S1"
+        },
+        {
+          "seq": 69,
+          "ts": "2026-12-21T01:02:22.931+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_00_JXC6h8OxNnotF4a9j04S2037",
+          "tool_name": "run_command",
+          "effect": "write",
+          "factual_summary": "run_command exit=0 timed_out=false duration_ms=57 stdout_chars=4 stderr_chars=0 cmd=\"python -c \"import sys; sys.path.insert(0, 'src'); from textops import shout; assert shout('ok') ==…\"",
+          "reason": "S2 已验收通过，textops 的验证输出不再需要",
+          "folded_content": "[已折叠｜写操作｜run_command｜id=call_00_JXC6h8OxNnotF4a9j04S2037｜事实摘要：run_command exit=0 timed_out=false duration_ms=57 stdout_chars=4 stderr_chars=0 cmd=\"python -c \"import sys; sys.path.insert(0, 'src'); from textops import shout; assert shout('ok') ==…\"｜原因：S2 已验收通过，textops 的验证输出不再需要｜原始结果见日志 events.jsonl#35]",
+          "raw_ref": "events.jsonl#35",
+          "stage_id": "S2"
+        },
+        {
+          "seq": 92,
+          "ts": "2026-12-21T01:02:32.226+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_00_ET_jIo8WKEOVXhPu2tqej6u5582",
+          "tool_name": "run_command",
+          "effect": "write",
+          "factual_summary": "run_command exit=0 timed_out=false duration_ms=61 stdout_chars=4 stderr_chars=0 cmd=\"python -c \"import sys; sys.path.insert(0, 'src'); from app import run; assert run() == '5:OK!'; pri…\"",
+          "reason": "S3 已验收通过，app 的验证输出不再需要",
+          "folded_content": "[已折叠｜写操作｜run_command｜id=call_00_ET_jIo8WKEOVXhPu2tqej6u5582｜事实摘要：run_command exit=0 timed_out=false duration_ms=61 stdout_chars=4 stderr_chars=0 cmd=\"python -c \"import sys; sys.path.insert(0, 'src'); from app import run; assert run() == '5:OK!'; pri…\"｜原因：S3 已验收通过，app 的验证输出不再需要｜原始结果见日志 events.jsonl#63]",
+          "raw_ref": "events.jsonl#63",
+          "stage_id": "S3"
+        }
+      ],
+      "transitions": [
+        {
+          "seq": 27,
+          "ts": "2026-12-21T01:01:56.120+00:00",
+          "event": "stage_transition",
+          "stage_id": "S1",
+          "next_stage_id": "S2",
+          "attempt": 1,
+          "all_complete": false,
+          "plan_revision": 0,
+          "transition_count": 1
+        },
+        {
+          "seq": 55,
+          "ts": "2026-12-21T01:02:18.261+00:00",
+          "event": "stage_transition",
+          "stage_id": "S2",
+          "next_stage_id": "S3",
+          "attempt": 1,
+          "all_complete": false,
+          "plan_revision": 0,
+          "transition_count": 2
+        },
+        {
+          "seq": 81,
+          "ts": "2026-12-21T01:02:29.402+00:00",
+          "event": "stage_transition",
+          "stage_id": "S3",
+          "next_stage_id": "S4",
+          "attempt": 1,
+          "all_complete": false,
+          "plan_revision": 0,
+          "transition_count": 3
+        },
+        {
+          "seq": 106,
+          "ts": "2026-12-21T01:02:41.396+00:00",
+          "event": "stage_transition",
+          "stage_id": "S4",
+          "next_stage_id": null,
+          "attempt": 1,
+          "all_complete": true,
+          "plan_revision": 0,
+          "transition_count": 4
+        }
+      ],
+      "scenario_detail": {
+        "stage_attempts": [
+          {
+            "stage_id": "S1",
+            "status": "passed",
+            "attempts": 1
+          },
+          {
+            "stage_id": "S2",
+            "status": "passed",
+            "attempts": 1
+          },
+          {
+            "stage_id": "S3",
+            "status": "passed",
+            "attempts": 1
+          },
+          {
+            "stage_id": "S4",
+            "status": "passed",
+            "attempts": 1
+          }
+        ],
+        "transitions": [
+          {
+            "stage_id": "S1",
+            "next_stage_id": "S2",
+            "attempt": 1,
+            "all_complete": false
+          },
+          {
+            "stage_id": "S2",
+            "next_stage_id": "S3",
+            "attempt": 1,
+            "all_complete": false
+          },
+          {
+            "stage_id": "S3",
+            "next_stage_id": "S4",
+            "attempt": 1,
+            "all_complete": false
+          },
+          {
+            "stage_id": "S4",
+            "next_stage_id": null,
+            "attempt": 1,
+            "all_complete": true
+          }
+        ],
+        "system_changed_calls": [
+          {
+            "call_index": 1,
+            "stage_id": "S1",
+            "input_tokens_total": 2394,
+            "cached_tokens": 2176,
+            "uncached_tokens": 218,
+            "breakdown": {
+              "history_delta": 12,
+              "injected_requirement": 63,
+              "latest_message": 9,
+              "other_prefix": 134,
+              "unattributed": 0
+            }
+          },
+          {
+            "call_index": 10,
+            "stage_id": "S2",
+            "input_tokens_total": 4003,
+            "cached_tokens": 2048,
+            "uncached_tokens": 1955,
+            "breakdown": {
+              "history_delta": 1243,
+              "injected_requirement": 141,
+              "latest_message": 72,
+              "other_prefix": 499,
+              "unattributed": 0
+            }
+          },
+          {
+            "call_index": 25,
+            "stage_id": "S3",
+            "input_tokens_total": 5682,
+            "cached_tokens": 2176,
+            "uncached_tokens": 3506,
+            "breakdown": {
+              "history_delta": 2639,
+              "injected_requirement": 177,
+              "latest_message": 89,
+              "other_prefix": 601,
+              "unattributed": 0
+            }
+          },
+          {
+            "call_index": 36,
+            "stage_id": "S4",
+            "input_tokens_total": 8025,
+            "cached_tokens": 2176,
+            "uncached_tokens": 5849,
+            "breakdown": {
+              "history_delta": 4821,
+              "injected_requirement": 235,
+              "latest_message": 104,
+              "other_prefix": 689,
+              "unattributed": 0
+            }
+          },
+          {
+            "call_index": 48,
+            "stage_id": "",
+            "input_tokens_total": 7854,
+            "cached_tokens": 1024,
+            "uncached_tokens": 6830,
+            "breakdown": {
+              "history_delta": 6727,
+              "injected_requirement": 36,
+              "latest_message": 66,
+              "other_prefix": 1,
+              "unattributed": 0
+            }
+          }
+        ],
+        "stage_switch_calls": [
+          {
+            "call_index": 10,
+            "stage_id": "S2",
+            "input_tokens_total": 4003,
+            "cached_tokens": 2048,
+            "uncached_tokens": 1955,
+            "breakdown": {
+              "history_delta": 1243,
+              "injected_requirement": 141,
+              "latest_message": 72,
+              "other_prefix": 499,
+              "unattributed": 0
+            }
+          },
+          {
+            "call_index": 25,
+            "stage_id": "S3",
+            "input_tokens_total": 5682,
+            "cached_tokens": 2176,
+            "uncached_tokens": 3506,
+            "breakdown": {
+              "history_delta": 2639,
+              "injected_requirement": 177,
+              "latest_message": 89,
+              "other_prefix": 601,
+              "unattributed": 0
+            }
+          },
+          {
+            "call_index": 36,
+            "stage_id": "S4",
+            "input_tokens_total": 8025,
+            "cached_tokens": 2176,
+            "uncached_tokens": 5849,
+            "breakdown": {
+              "history_delta": 4821,
+              "injected_requirement": 235,
+              "latest_message": 104,
+              "other_prefix": 689,
+              "unattributed": 0
+            }
+          }
+        ],
+        "stage_switch_uncached": 11310
+      }
+    },
+    {
+      "scenario": "D",
+      "run_index": 3,
+      "run_id": "20261221-090242-d",
+      "run_dir": "D/20261221-090242-d",
+      "main_breakdown": {
+        "history_delta": 33506,
+        "injected_requirement": 640,
+        "latest_message": 2072,
+        "other_prefix": 5100,
+        "unattributed": 0
+      },
+      "fold_events": [
+        {
+          "seq": 15,
+          "ts": "2026-12-21T01:02:45.294+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_00_ET_AYYeN8ch1p1oYoJo54681997",
+          "tool_name": "write_file",
+          "effect": "write",
+          "factual_summary": "write_file path=\"src/mathops.py\" status=ok bytes=109 sha256=b65b7f4982ef",
+          "reason": "src/mathops.py 已写入，文件存在与 sha256 已记录，写入细节不再需要。",
+          "folded_content": "[已折叠｜写操作｜write_file｜id=call_00_ET_AYYeN8ch1p1oYoJo54681997｜事实摘要：write_file path=\"src/mathops.py\" status=ok bytes=109 sha256=b65b7f4982ef｜原因：src/mathops.py 已写入，文件存在与 sha256 已记录，写入细节不再需要。｜原始结果见日志 events.jsonl#6]",
+          "raw_ref": "events.jsonl#6",
+          "stage_id": "S1"
+        },
+        {
+          "seq": 35,
+          "ts": "2026-12-21T01:02:50.519+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_00_ET_cIJ7ktaPxbqUjbocHyBi1024",
+          "tool_name": "run_command",
+          "effect": "write",
+          "factual_summary": "run_command exit=0 timed_out=false duration_ms=49 stdout_chars=4 stderr_chars=0 cmd=\"python -c \"import sys; sys.path.insert(0, 'src'); from mathops import add; assert add(2, 3) == 5; p…\"",
+          "reason": "S1 阶段 mathops 验证命令输出已确认通过，S1 验收已完成，该结果不再需要。",
+          "folded_content": "[已折叠｜写操作｜run_command｜id=call_00_ET_cIJ7ktaPxbqUjbocHyBi1024｜事实摘要：run_command exit=0 timed_out=false duration_ms=49 stdout_chars=4 stderr_chars=0 cmd=\"python -c \"import sys; sys.path.insert(0, 'src'); from mathops import add; assert add(2, 3) == 5; p…\"｜原因：S1 阶段 mathops 验证命令输出已确认通过，S1 验收已完成，该结果不再需要。｜原始结果见日志 events.jsonl#9]",
+          "raw_ref": "events.jsonl#9",
+          "stage_id": "S1"
+        },
+        {
+          "seq": 59,
+          "ts": "2026-12-21T01:03:00.772+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_00_5CTCkw7WIsYZ399hvxJh1208",
+          "tool_name": "write_file",
+          "effect": "write",
+          "factual_summary": "write_file path=\"src/textops.py\" status=ok bytes=140 sha256=93481204c40b",
+          "reason": "S2 阶段 src/textops.py 已通过独立验收，写入细节不再需要。",
+          "folded_content": "[已折叠｜写操作｜write_file｜id=call_00_5CTCkw7WIsYZ399hvxJh1208｜事实摘要：write_file path=\"src/textops.py\" status=ok bytes=140 sha256=93481204c40b｜原因：S2 阶段 src/textops.py 已通过独立验收，写入细节不再需要。｜原始结果见日志 events.jsonl#29]",
+          "raw_ref": "events.jsonl#29",
+          "stage_id": "S2"
+        },
+        {
+          "seq": 61,
+          "ts": "2026-12-21T01:03:00.773+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_00_HKOVwGz8k6aDm1iT5oiJ9931",
+          "tool_name": "write_file",
+          "effect": "write",
+          "factual_summary": "write_file path=\"src/app.py\" status=ok bytes=525 sha256=9375a0bdd2e9",
+          "reason": "src/app.py 已写入并通过本地 run() 验证，写入细节不再需要，仅保留 bytes/sha256 事实摘要。",
+          "folded_content": "[已折叠｜写操作｜write_file｜id=call_00_HKOVwGz8k6aDm1iT5oiJ9931｜事实摘要：write_file path=\"src/app.py\" status=ok bytes=525 sha256=9375a0bdd2e9｜原因：src/app.py 已写入并通过本地 run() 验证，写入细节不再需要，仅保留 bytes/sha256 事实摘要。｜原始结果见日志 events.jsonl#50]",
+          "raw_ref": "events.jsonl#50",
+          "stage_id": "S3"
+        },
+        {
+          "seq": 63,
+          "ts": "2026-12-21T01:03:00.774+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_00_ET_nVss3Q3KxSyFor2PiM6S5973",
+          "tool_name": "run_command",
+          "effect": "write",
+          "factual_summary": "run_command exit=0 timed_out=false duration_ms=46 stdout_chars=4 stderr_chars=0 cmd=\"python -c \"import sys; sys.path.insert(0, 'src'); from textops import shout; assert shout('ok') ==…\"",
+          "reason": "S2 阶段 textops 验证命令输出已确认通过且 S2 已验收，该结果不再需要。",
+          "folded_content": "[已折叠｜写操作｜run_command｜id=call_00_ET_nVss3Q3KxSyFor2PiM6S5973｜事实摘要：run_command exit=0 timed_out=false duration_ms=46 stdout_chars=4 stderr_chars=0 cmd=\"python -c \"import sys; sys.path.insert(0, 'src'); from textops import shout; assert shout('ok') ==…\"｜原因：S2 阶段 textops 验证命令输出已确认通过且 S2 已验收，该结果不再需要。｜原始结果见日志 events.jsonl#32]",
+          "raw_ref": "events.jsonl#32",
+          "stage_id": "S2"
+        },
+        {
+          "seq": 86,
+          "ts": "2026-12-21T01:03:22.571+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_00_xwlD9AIXb8KPc9sTsdUq7606",
+          "tool_name": "run_command",
+          "effect": "write",
+          "factual_summary": "run_command exit=0 timed_out=false duration_ms=63 stdout_chars=10 stderr_chars=0 cmd=\"python -c \"import sys; sys.path.insert(0, 'src'); from app import run; assert run() == '5:OK!'; pri…\"",
+          "reason": "S3 阶段 run() 验证输出已确认通过且 S3 已验收，该结果不再需要。",
+          "folded_content": "[已折叠｜写操作｜run_command｜id=call_00_xwlD9AIXb8KPc9sTsdUq7606｜事实摘要：run_command exit=0 timed_out=false duration_ms=63 stdout_chars=10 stderr_chars=0 cmd=\"python -c \"import sys; sys.path.insert(0, 'src'); from app import run; assert run() == '5:OK!'; pri…\"｜原因：S3 阶段 run() 验证输出已确认通过且 S3 已验收，该结果不再需要。｜原始结果见日志 events.jsonl#53]",
+          "raw_ref": "events.jsonl#53",
+          "stage_id": "S3"
+        },
+        {
+          "seq": 91,
+          "ts": "2026-12-21T01:03:23.825+00:00",
+          "event": "tool_result_folded",
+          "tool_call_id": "call_00_dgR9D9bhhAKSrJEvqHVc0840",
+          "tool_name": "write_file",
+          "effect": "write",
+          "factual_summary": "write_file path=\"notes.md\" status=ok bytes=1432 sha256=b3daac05422a",
+          "reason": "notes.md 已写入并通过 S4 验收命令验证，写入细节不再需要，仅保留 bytes/sha256 事实摘要。",
+          "folded_content": "[已折叠｜写操作｜write_file｜id=call_00_dgR9D9bhhAKSrJEvqHVc0840｜事实摘要：write_file path=\"notes.md\" status=ok bytes=1432 sha256=b3daac05422a｜原因：notes.md 已写入并通过 S4 验收命令验证，写入细节不再需要，仅保留 bytes/sha256 事实摘要。｜原始结果见日志 events.jsonl#80]",
+          "raw_ref": "events.jsonl#80",
+          "stage_id": "S4"
+        }
+      ],
+      "transitions": [
+        {
+          "seq": 24,
+          "ts": "2026-12-21T01:02:47.831+00:00",
+          "event": "stage_transition",
+          "stage_id": "S1",
+          "next_stage_id": "S2",
+          "attempt": 1,
+          "all_complete": false,
+          "plan_revision": 0,
+          "transition_count": 1
+        },
+        {
+          "seq": 45,
+          "ts": "2026-12-21T01:02:54.530+00:00",
+          "event": "stage_transition",
+          "stage_id": "S2",
+          "next_stage_id": "S3",
+          "attempt": 1,
+          "all_complete": false,
+          "plan_revision": 0,
+          "transition_count": 2
+        },
+        {
+          "seq": 75,
+          "ts": "2026-12-21T01:03:15.917+00:00",
+          "event": "stage_transition",
+          "stage_id": "S3",
+          "next_stage_id": "S4",
+          "attempt": 1,
+          "all_complete": false,
+          "plan_revision": 0,
+          "transition_count": 3
+        },
+        {
+          "seq": 103,
+          "ts": "2026-12-21T01:03:30.594+00:00",
+          "event": "stage_transition",
+          "stage_id": "S4",
+          "next_stage_id": null,
+          "attempt": 1,
+          "all_complete": true,
+          "plan_revision": 0,
+          "transition_count": 4
+        }
+      ],
+      "scenario_detail": {
+        "stage_attempts": [
+          {
+            "stage_id": "S1",
+            "status": "passed",
+            "attempts": 1
+          },
+          {
+            "stage_id": "S2",
+            "status": "passed",
+            "attempts": 1
+          },
+          {
+            "stage_id": "S3",
+            "status": "passed",
+            "attempts": 1
+          },
+          {
+            "stage_id": "S4",
+            "status": "passed",
+            "attempts": 1
+          }
+        ],
+        "transitions": [
+          {
+            "stage_id": "S1",
+            "next_stage_id": "S2",
+            "attempt": 1,
+            "all_complete": false
+          },
+          {
+            "stage_id": "S2",
+            "next_stage_id": "S3",
+            "attempt": 1,
+            "all_complete": false
+          },
+          {
+            "stage_id": "S3",
+            "next_stage_id": "S4",
+            "attempt": 1,
+            "all_complete": false
+          },
+          {
+            "stage_id": "S4",
+            "next_stage_id": null,
+            "attempt": 1,
+            "all_complete": true
+          }
+        ],
+        "system_changed_calls": [
+          {
+            "call_index": 1,
+            "stage_id": "S1",
+            "input_tokens_total": 2394,
+            "cached_tokens": 2176,
+            "uncached_tokens": 218,
+            "breakdown": {
+              "history_delta": 12,
+              "injected_requirement": 64,
+              "latest_message": 9,
+              "other_prefix": 133,
+              "unattributed": 0
+            }
+          },
+          {
+            "call_index": 9,
+            "stage_id": "S2",
+            "input_tokens_total": 3860,
+            "cached_tokens": 2176,
+            "uncached_tokens": 1684,
+            "breakdown": {
+              "history_delta": 1041,
+              "injected_requirement": 128,
+              "latest_message": 65,
+              "other_prefix": 450,
+              "unattributed": 0
+            }
+          },
+          {
+            "call_index": 17,
+            "stage_id": "S3",
+            "input_tokens_total": 5514,
+            "cached_tokens": 2176,
+            "uncached_tokens": 3338,
+            "breakdown": {
+              "history_delta": 2500,
+              "injected_requirement": 171,
+              "latest_message": 86,
+              "other_prefix": 581,
+              "unattributed": 0
+            }
+          },
+          {
+            "call_index": 28,
+            "stage_id": "S4",
+            "input_tokens_total": 8932,
+            "cached_tokens": 2176,
+            "uncached_tokens": 6756,
+            "breakdown": {
+              "history_delta": 5704,
+              "injected_requirement": 241,
+              "latest_message": 107,
+              "other_prefix": 704,
+              "unattributed": 0
+            }
+          },
+          {
+            "call_index": 39,
+            "stage_id": "",
+            "input_tokens_total": 9426,
+            "cached_tokens": 1024,
+            "uncached_tokens": 8402,
+            "breakdown": {
+              "history_delta": 8300,
+              "injected_requirement": 36,
+              "latest_message": 65,
+              "other_prefix": 1,
+              "unattributed": 0
+            }
+          }
+        ],
+        "stage_switch_calls": [
+          {
+            "call_index": 9,
+            "stage_id": "S2",
+            "input_tokens_total": 3860,
+            "cached_tokens": 2176,
+            "uncached_tokens": 1684,
+            "breakdown": {
+              "history_delta": 1041,
+              "injected_requirement": 128,
+              "latest_message": 65,
+              "other_prefix": 450,
+              "unattributed": 0
+            }
+          },
+          {
+            "call_index": 17,
+            "stage_id": "S3",
+            "input_tokens_total": 5514,
+            "cached_tokens": 2176,
+            "uncached_tokens": 3338,
+            "breakdown": {
+              "history_delta": 2500,
+              "injected_requirement": 171,
+              "latest_message": 86,
+              "other_prefix": 581,
+              "unattributed": 0
+            }
+          },
+          {
+            "call_index": 28,
+            "stage_id": "S4",
+            "input_tokens_total": 8932,
+            "cached_tokens": 2176,
+            "uncached_tokens": 6756,
+            "breakdown": {
+              "history_delta": 5704,
+              "injected_requirement": 241,
+              "latest_message": 107,
+              "other_prefix": 704,
+              "unattributed": 0
+            }
+          }
+        ],
+        "stage_switch_uncached": 11778
+      }
+    }
+  ]
+}

@@ -206,7 +206,6 @@ def add_tool_record(
     effect: str,
     raw_content: str,
     factual_summary: str,
-    foldable: bool = True,
 ) -> ToolRecord:
     record = ToolRecord(
         tool_call_id=tool_call_id,
@@ -215,7 +214,6 @@ def add_tool_record(
         raw_content=raw_content,
         factual_summary=factual_summary,
         raw_ref="events.jsonl#manual",
-        foldable=foldable,
         stage_id="S1",
     )
     ctx.tool_records[tool_call_id] = record
